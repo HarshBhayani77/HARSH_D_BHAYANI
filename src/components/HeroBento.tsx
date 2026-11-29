@@ -106,19 +106,6 @@ export function HeroBento() {
                 <dd className="font-medium text-zinc-100 sm:text-right">{PROFILE.brandName}</dd>
               </div>
               <div className="sm:flex sm:items-baseline sm:justify-between sm:gap-3">
-                <dt className="text-zinc-400">Client Live</dt>
-                <dd className="font-mono text-[11px] text-zinc-200 sm:text-right sm:text-xs">
-                  <a
-                    href="https://thedygonalley.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline decoration-white/25 underline-offset-4 transition-colors hover:text-[#dc2626]"
-                  >
-                    thedygonalley.com
-                  </a>
-                </dd>
-              </div>
-              <div className="col-span-2 sm:col-span-1 sm:flex sm:items-baseline sm:justify-between sm:gap-3">
                 <dt className="text-zinc-400">Leadership</dt>
                 <dd className="font-medium text-zinc-100 sm:text-right">GDG &amp; Infosys Tech Lead</dd>
               </div>

@@ -80,12 +80,12 @@ export function SpatialCursor() {
     };
 
     const render = () => {
-      ringX += (targetX - ringX) * 0.16;
-      ringY += (targetY - ringY) * 0.16;
-      dotX += (targetX - dotX) * 0.45;
-      dotY += (targetY - dotY) * 0.45;
+      ringX += (targetX - ringX) * 0.42;
+      ringY += (targetY - ringY) * 0.42;
+      dotX = targetX;
+      dotY = targetY;
 
-      velocityBoost *= 0.86;
+      velocityBoost *= 0.82;
 
       const targetRingScale = isPressed
         ? 0.65
@@ -95,8 +95,8 @@ export function SpatialCursor() {
 
       const targetDotScale = isPressed ? 0.6 : isHovering ? 0.55 : 1;
 
-      currentRingScale += (targetRingScale - currentRingScale) * 0.2;
-      currentDotScale += (targetDotScale - currentDotScale) * 0.28;
+      currentRingScale += (targetRingScale - currentRingScale) * 0.35;
+      currentDotScale += (targetDotScale - currentDotScale) * 0.45;
 
       const opacity = isVisible ? "1" : "0";
       ring.style.opacity = opacity;
@@ -137,7 +137,7 @@ export function SpatialCursor() {
       <div
         ref={ringRef}
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-[9998] h-8 w-8 rounded-full border border-white/55 bg-white/[0.04] opacity-0 backdrop-blur-[1px] transition-[border-color,background-color] duration-150 will-change-transform"
+        className="pointer-events-none fixed top-0 left-0 z-[9998] h-8 w-8 rounded-full border border-white/55 bg-white/[0.04] opacity-0 will-change-transform"
       />
       <div
         ref={dotRef}

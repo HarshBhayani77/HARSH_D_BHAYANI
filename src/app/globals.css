@@ -168,26 +168,26 @@ body {
 @keyframes dna-helix-3d {
   0%,
   100% {
-    transform: translate3d(0, 0px, 0) scale(1.16);
+    transform: translate3d(0, 0px, 0) scale(1.22);
     opacity: 1;
     filter: blur(0px);
     z-index: 30;
   }
   25% {
-    transform: translate3d(0, 68px, 0) scale(0.95);
-    opacity: 0.78;
+    transform: translate3d(0, 82px, 0) scale(0.98);
+    opacity: 0.8;
     filter: blur(0.15px);
     z-index: 20;
   }
   50% {
-    transform: translate3d(0, 0px, 0) scale(0.74);
-    opacity: 0.32;
+    transform: translate3d(0, 0px, 0) scale(0.76);
+    opacity: 0.34;
     filter: blur(1px);
     z-index: 10;
   }
   75% {
-    transform: translate3d(0, -68px, 0) scale(0.95);
-    opacity: 0.78;
+    transform: translate3d(0, -82px, 0) scale(0.98);
+    opacity: 0.8;
     filter: blur(0.15px);
     z-index: 20;
   }

@@ -91,11 +91,11 @@ export function StackBento() {
           className="pointer-events-none absolute inset-y-0 right-0 z-40 w-8 bg-gradient-to-l from-[#09090b] to-transparent sm:w-16"
         />
 
-        <div className="animate-dna-marquee flex h-[232px] w-max items-center sm:h-[268px]">
+        <div className="animate-dna-marquee flex h-[272px] w-max items-center sm:h-[328px]">
           {columns.map((col, loopIdx) => (
             <div
               key={`${col.idx}-${loopIdx}`}
-              className="relative flex h-full w-[120px] shrink-0 items-center sm:w-[152px]"
+              className="relative flex h-full w-[144px] shrink-0 items-center sm:w-[184px]"
             >
               {/* Strand A Bare 3D Logo (Left quarter of column) */}
               <button
@@ -108,9 +108,9 @@ export function StackBento() {
                 onBlur={() => setHoveredName(null)}
                 onClick={() => setHoveredName(col.a.name)}
                 style={{ animationDelay: `${col.delayA}s` }}
-                className="animate-dna-helix-3d absolute left-[25%] -ml-6 flex h-12 w-12 items-center justify-center text-zinc-100 transition-colors hover:text-[#dc2626] focus:text-[#dc2626] focus:outline-none sm:-ml-7 sm:h-14 sm:w-14"
+                className="animate-dna-helix-3d absolute left-[25%] -ml-8 flex h-16 w-16 items-center justify-center text-zinc-100 transition-colors hover:text-[#dc2626] focus:text-[#dc2626] focus:outline-none sm:-ml-10 sm:h-20 sm:w-20"
               >
-                <TechLogoIcon iconKey={col.a.iconKey} className="h-10 w-10 sm:h-12 sm:w-12" />
+                <TechLogoIcon iconKey={col.a.iconKey} className="h-12 w-12 sm:h-16 sm:w-16" />
               </button>
 
               {/* Strand B Bare 3D Logo (Right quarter of column, 180° Counter-Phase) */}
@@ -124,9 +124,9 @@ export function StackBento() {
                 onBlur={() => setHoveredName(null)}
                 onClick={() => setHoveredName(col.b.name)}
                 style={{ animationDelay: `${col.delayB}s` }}
-                className="animate-dna-helix-3d absolute left-[75%] -ml-6 flex h-12 w-12 items-center justify-center text-zinc-300 transition-colors hover:text-[#dc2626] focus:text-[#dc2626] focus:outline-none sm:-ml-7 sm:h-14 sm:w-14"
+                className="animate-dna-helix-3d absolute left-[75%] -ml-8 flex h-16 w-16 items-center justify-center text-zinc-300 transition-colors hover:text-[#dc2626] focus:text-[#dc2626] focus:outline-none sm:-ml-10 sm:h-20 sm:w-20"
               >
-                <TechLogoIcon iconKey={col.b.iconKey} className="h-10 w-10 sm:h-12 sm:w-12" />
+                <TechLogoIcon iconKey={col.b.iconKey} className="h-12 w-12 sm:h-16 sm:w-16" />
               </button>
             </div>
           ))}
