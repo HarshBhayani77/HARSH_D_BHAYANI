@@ -8,9 +8,8 @@ interface HelixTechItem {
   iconKey: string;
 }
 
-// 40 technologies arranged as 20 paired columns (period = 10 -> seamless 3D helix loop)
-const HELIX_ITEMS: HelixTechItem[] = [
-  // Strand A (20)
+// 40 technologies: Strand A on even columns (101010...) and Strand B on odd columns (010101...)
+const STRAND_A: HelixTechItem[] = [
   { name: "TypeScript", iconKey: "typescript" },
   { name: "Next.js", iconKey: "nextjs" },
   { name: "Tailwind CSS", iconKey: "tailwind" },
@@ -31,8 +30,9 @@ const HELIX_ITEMS: HelixTechItem[] = [
   { name: "MSG91", iconKey: "msg91" },
   { name: "Ollama", iconKey: "ollama" },
   { name: "n8n Automation", iconKey: "n8n" },
+];
 
-  // Strand B (20)
+const STRAND_B: HelixTechItem[] = [
   { name: "JavaScript", iconKey: "javascript" },
   { name: "React.js", iconKey: "react" },
   { name: "HTML5", iconKey: "html5" },
@@ -55,22 +55,29 @@ const HELIX_ITEMS: HelixTechItem[] = [
   { name: "Blockchain", iconKey: "blockchain" },
 ];
 
-const PAIR_COUNT = 20;
+const TOTAL_COLS = 40;
 const ORBIT_DURATION_SEC = 9.6;
-const ITEMS_PER_WAVE = 10; // Exact divisor of PAIR_COUNT for seamless loop
-const STEP_DELAY_SEC = ORBIT_DURATION_SEC / ITEMS_PER_WAVE; // 0.96s
+const COLS_PER_WAVE = 10; // Exact divisor of TOTAL_COLS (40) for seamless loop
+const STEP_DELAY_SEC = ORBIT_DURATION_SEC / COLS_PER_WAVE; // 0.96s
 
 export function StackBento() {
   const [hoveredName, setHoveredName] = useState<string | null>(null);
 
   const columns = useMemo(() => {
-    const singleSet = Array.from({ length: PAIR_COUNT }, (_, idx) => ({
-      idx,
-      a: HELIX_ITEMS[idx],
-      b: HELIX_ITEMS[idx + PAIR_COUNT],
-      delayA: -(idx * STEP_DELAY_SEC),
-      delayB: -(idx * STEP_DELAY_SEC + ORBIT_DURATION_SEC / 2),
-    }));
+    const singleSet = Array.from({ length: TOTAL_COLS }, (_, idx) => {
+      const isStrandA = idx % 2 === 0;
+      const item = isStrandA ? STRAND_A[idx / 2] : STRAND_B[(idx - 1) / 2];
+      const delay = isStrandA
+        ? -(idx * STEP_DELAY_SEC)
+        : -(idx * STEP_DELAY_SEC + ORBIT_DURATION_SEC / 2);
+
+      return {
+        idx,
+        isStrandA,
+        item,
+        delay,
+      };
+    });
     return [...singleSet, ...singleSet];
   }, []);
 
@@ -95,38 +102,23 @@ export function StackBento() {
           {columns.map((col, loopIdx) => (
             <div
               key={`${col.idx}-${loopIdx}`}
-              className="relative flex h-full w-[116px] shrink-0 items-center sm:w-[148px]"
+              className="relative flex h-full w-[76px] shrink-0 items-center justify-center sm:w-[98px]"
             >
-              {/* Strand A Bare 3D Logo (Shared X & Y center -> overlaps Strand B in 3D) */}
               <button
                 type="button"
-                title={col.a.name}
-                aria-label={col.a.name}
-                onMouseEnter={() => setHoveredName(col.a.name)}
+                title={col.item.name}
+                aria-label={col.item.name}
+                onMouseEnter={() => setHoveredName(col.item.name)}
                 onMouseLeave={() => setHoveredName(null)}
-                onFocus={() => setHoveredName(col.a.name)}
+                onFocus={() => setHoveredName(col.item.name)}
                 onBlur={() => setHoveredName(null)}
-                onClick={() => setHoveredName(col.a.name)}
-                style={{ animationDelay: `${col.delayA}s` }}
-                className="animate-dna-helix-3d absolute top-1/2 left-1/2 -mt-8 -ml-8 flex h-16 w-16 items-center justify-center text-zinc-100 transition-colors hover:text-[#dc2626] focus:text-[#dc2626] focus:outline-none sm:-mt-10 sm:-ml-10 sm:h-20 sm:w-20"
+                onClick={() => setHoveredName(col.item.name)}
+                style={{ animationDelay: `${col.delay}s` }}
+                className={`animate-dna-helix-3d absolute top-1/2 left-1/2 -mt-8 -ml-8 flex h-16 w-16 items-center justify-center transition-colors hover:text-[#dc2626] focus:text-[#dc2626] focus:outline-none sm:-mt-10 sm:-ml-10 sm:h-20 sm:w-20 ${
+                  col.isStrandA ? "text-zinc-100" : "text-zinc-300"
+                }`}
               >
-                <TechLogoIcon iconKey={col.a.iconKey} className="h-12 w-12 sm:h-16 sm:w-16" />
-              </button>
-
-              {/* Strand B Bare 3D Logo (180° Counter-Phase overlapping Strand A) */}
-              <button
-                type="button"
-                title={col.b.name}
-                aria-label={col.b.name}
-                onMouseEnter={() => setHoveredName(col.b.name)}
-                onMouseLeave={() => setHoveredName(null)}
-                onFocus={() => setHoveredName(col.b.name)}
-                onBlur={() => setHoveredName(null)}
-                onClick={() => setHoveredName(col.b.name)}
-                style={{ animationDelay: `${col.delayB}s` }}
-                className="animate-dna-helix-3d absolute top-1/2 left-1/2 -mt-8 -ml-8 flex h-16 w-16 items-center justify-center text-zinc-300 transition-colors hover:text-[#dc2626] focus:text-[#dc2626] focus:outline-none sm:-mt-10 sm:-ml-10 sm:h-20 sm:w-20"
-              >
-                <TechLogoIcon iconKey={col.b.iconKey} className="h-12 w-12 sm:h-16 sm:w-16" />
+                <TechLogoIcon iconKey={col.item.iconKey} className="h-12 w-12 sm:h-16 sm:w-16" />
               </button>
             </div>
           ))}
