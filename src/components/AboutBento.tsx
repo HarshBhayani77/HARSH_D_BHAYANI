@@ -12,7 +12,7 @@ export function AboutBento() {
   return (
     <section id="about" className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-7 sm:px-6 sm:py-12">
       <div className="mb-4 sm:mb-6">
-        <p className="font-mono text-xs tracking-widest text-[#f26538] uppercase">
+        <p className="font-mono text-xs tracking-widest text-[#dc2626] uppercase">
           Background &amp; Credentials
         </p>
         <h2 className="mt-1 text-2xl font-semibold tracking-[-0.025em] text-white sm:text-3xl">
@@ -45,7 +45,7 @@ export function AboutBento() {
           <div className="spatial-glass rounded-[24px] p-5">
             <div className="flex items-center justify-between">
               <span className="clay-tile flex h-9 w-9 items-center justify-center rounded-xl">
-                <GraduationCap className="h-4 w-4 text-[#f26538]" />
+                <GraduationCap className="h-4 w-4 text-[#dc2626]" />
               </span>
               <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-zinc-300">
                 {PROFILE.education.timeline}
@@ -65,19 +65,19 @@ export function AboutBento() {
         {mobileTab === "leadership" && (
           <div className="spatial-glass space-y-2.5 rounded-[24px] p-5">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[11px] text-zinc-400">Volunteering · SSASIT</span>
+              <span className="font-mono text-[11px] text-zinc-400">Volunteering Â· SSASIT</span>
               <a
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="clay-pill inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] text-zinc-200"
               >
-                Verify <ArrowUpRight className="h-3 w-3 text-[#f26538]" />
+                Verify <ArrowUpRight className="h-3 w-3 text-[#dc2626]" />
               </a>
             </div>
             {PROFILE.leadership.map((item) => (
               <div key={item.organization} className="clay-tile rounded-2xl p-3.5">
-                <span className="font-mono text-[10px] text-[#f26538] uppercase">{item.period}</span>
+                <span className="font-mono text-[10px] text-[#dc2626] uppercase">{item.period}</span>
                 <h4 className="mt-0.5 text-sm font-semibold text-white">{item.role}</h4>
                 <p className="text-xs text-zinc-300">{item.organization}</p>
               </div>
@@ -107,7 +107,7 @@ export function AboutBento() {
           <div>
             <div className="flex items-center justify-between">
               <span className="clay-tile flex h-10 w-10 items-center justify-center rounded-2xl">
-                <GraduationCap className="h-5 w-5 text-[#f26538]" />
+                <GraduationCap className="h-5 w-5 text-[#dc2626]" />
               </span>
               <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[11px] text-zinc-300">
                 {PROFILE.education.timeline}
@@ -138,7 +138,7 @@ export function AboutBento() {
                     Campus Technical Leadership
                   </h3>
                   <p className="font-mono text-[11px] text-zinc-400">
-                    Volunteering Roles · Verified on LinkedIn
+                    Volunteering Roles Â· Verified on LinkedIn
                   </p>
                 </div>
               </div>
@@ -150,14 +150,14 @@ export function AboutBento() {
                 className="clay-pill inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-medium text-zinc-200"
               >
                 Verify on LinkedIn
-                <ArrowUpRight className="h-3 w-3 text-[#f26538]" />
+                <ArrowUpRight className="h-3 w-3 text-[#dc2626]" />
               </a>
             </div>
 
             <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {PROFILE.leadership.map((item) => (
                 <div key={item.organization} className="clay-tile rounded-2xl p-4">
-                  <span className="font-mono text-[10px] tracking-wide text-[#f26538] uppercase">
+                  <span className="font-mono text-[10px] tracking-wide text-[#dc2626] uppercase">
                     {item.period}
                   </span>
                   <h4 className="mt-1 text-sm font-semibold text-white">{item.role}</h4>
@@ -176,7 +176,7 @@ export function AboutBento() {
         <div className="spatial-glass flex flex-col justify-between rounded-[28px] p-6 lg:col-span-6">
           <div className="flex items-center gap-3">
             <span className="clay-tile flex h-10 w-10 items-center justify-center rounded-2xl">
-              <Building2 className="h-5 w-5 text-[#f26538]" />
+              <Building2 className="h-5 w-5 text-[#dc2626]" />
             </span>
             <div>
               <h3 className="text-base font-semibold text-white">{PROFILE.brandName}</h3>

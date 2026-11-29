@@ -68,7 +68,7 @@ export function ContactBento({
           access_key: accessKey,
           name,
           email,
-          subject: `[Portfolio · ${resolvedType}] ${subject || "New Inquiry"}`,
+          subject: `[Portfolio Â· ${resolvedType}] ${subject || "New Inquiry"}`,
           inquiry_type: resolvedType,
           message,
           from_name: "Harsh Bhayani Portfolio",
@@ -98,7 +98,7 @@ export function ContactBento({
   return (
     <section id="contact" className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 pt-7 pb-12 sm:px-6 sm:pt-12 sm:pb-16">
       <div className="mb-4 sm:mb-6">
-        <p className="font-mono text-xs tracking-widest text-[#f26538] uppercase">
+        <p className="font-mono text-xs tracking-widest text-[#dc2626] uppercase">
           Contact
         </p>
         <h2 className="mt-1 text-2xl font-semibold tracking-[-0.025em] text-white sm:text-3xl">
@@ -121,7 +121,7 @@ export function ContactBento({
                   href={`mailto:${PROFILE.email}`}
                   className="flex min-w-0 items-center gap-2.5 text-xs text-zinc-200 hover:text-white sm:gap-3 sm:text-sm"
                 >
-                  <Mail className="h-4 w-4 shrink-0 text-[#f26538]" />
+                  <Mail className="h-4 w-4 shrink-0 text-[#dc2626]" />
                   <span className="truncate font-mono text-xs sm:text-sm">{PROFILE.email}</span>
                 </a>
                 <button
@@ -132,7 +132,7 @@ export function ContactBento({
                 >
                   {copied ? (
                     <>
-                      <Check className="h-3 w-3 text-[#f26538]" />
+                      <Check className="h-3 w-3 text-[#dc2626]" />
                       Copied
                     </>
                   ) : (
@@ -175,8 +175,8 @@ export function ContactBento({
           </div>
 
           <div className="mt-4 flex items-center gap-2 border-t border-white/10 pt-3.5 text-xs text-zinc-400 sm:mt-6 sm:pt-4">
-            <MapPin className="h-3.5 w-3.5 text-[#f26538]" />
-            <span>{PROFILE.location} · Remote &amp; Worldwide</span>
+            <MapPin className="h-3.5 w-3.5 text-[#dc2626]" />
+            <span>{PROFILE.location} Â· Remote &amp; Worldwide</span>
           </div>
         </div>
 
@@ -196,7 +196,7 @@ export function ContactBento({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Alex Patel"
-                  className="w-full rounded-2xl border border-white/10 bg-black/45 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-[#e85527] focus:outline-none"
+                  className="w-full rounded-2xl border border-white/10 bg-black/45 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-[#b91c1c] focus:outline-none"
                 />
               </div>
 
@@ -212,7 +212,7 @@ export function ContactBento({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@company.com"
-                  className="w-full rounded-2xl border border-white/10 bg-black/45 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-[#e85527] focus:outline-none"
+                  className="w-full rounded-2xl border border-white/10 bg-black/45 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-[#b91c1c] focus:outline-none"
                 />
               </div>
             </div>
@@ -229,7 +229,7 @@ export function ContactBento({
                   value={inquiryType}
                   onChange={(e) => onInquiryTypeChange(e.target.value)}
                   placeholder="Freelance / Internship / Collaboration"
-                  className="w-full rounded-2xl border border-white/10 bg-black/45 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-[#e85527] focus:outline-none"
+                  className="w-full rounded-2xl border border-white/10 bg-black/45 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-[#b91c1c] focus:outline-none"
                 />
               </div>
 
@@ -244,7 +244,7 @@ export function ContactBento({
                   value={subject}
                   onChange={(e) => onSubjectChange(e.target.value)}
                   placeholder="E-commerce build / Role inquiry"
-                  className="w-full rounded-2xl border border-white/10 bg-black/45 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-[#e85527] focus:outline-none"
+                  className="w-full rounded-2xl border border-white/10 bg-black/45 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-[#b91c1c] focus:outline-none"
                 />
               </div>
             </div>
@@ -261,7 +261,7 @@ export function ContactBento({
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Share your timeline, scope, or role details..."
-                className="w-full resize-none rounded-2xl border border-white/10 bg-black/45 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-[#e85527] focus:outline-none"
+                className="w-full resize-none rounded-2xl border border-white/10 bg-black/45 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-[#b91c1c] focus:outline-none"
               />
             </div>
 
@@ -270,7 +270,7 @@ export function ContactBento({
                 className={`rounded-2xl border px-4 py-2.5 text-xs ${
                   status === "error"
                     ? "border-red-500/30 bg-red-500/10 text-red-200"
-                    : "border-[#e85527]/30 bg-[#e85527]/10 text-zinc-100"
+                    : "border-[#b91c1c]/30 bg-[#b91c1c]/10 text-zinc-100"
                 }`}
               >
                 {statusMessage}
@@ -297,7 +297,7 @@ export function ContactBento({
       {/* Minimal Architectural Footer */}
       <footer className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-zinc-500 sm:flex-row">
         <p>
-          © 2026 {PROFILE.name} · {PROFILE.brandName}
+          Â© 2026 {PROFILE.name} Â· {PROFILE.brandName}
         </p>
         <p className="font-mono text-[11px]">
           Built with Next.js, TypeScript &amp; Tailwind CSS

@@ -48,7 +48,7 @@ export function HeroBento() {
             <div className="flex flex-wrap items-end justify-between gap-3 border-t border-white/10 pt-4">
               <div className="flex flex-col items-start gap-2">
                 <span className="clay-pill inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-medium text-zinc-200 sm:px-3.5 sm:py-1.5 sm:text-xs">
-                  <span className="font-mono text-[#e85527]" aria-hidden="true">-</span>
+                  <span className="font-mono text-[#b91c1c]" aria-hidden="true">-</span>
                   {PROFILE.availability}
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[10px] text-zinc-400 sm:px-3 sm:py-1.5 sm:text-[11px]">
@@ -89,7 +89,7 @@ export function HeroBento() {
               <span className="font-mono text-[11px] tracking-wider text-zinc-400 uppercase">
                 Profile Index
               </span>
-              <span className="font-mono text-[11px] text-[#f26538]">2024–2028</span>
+              <span className="font-mono text-[11px] text-[#dc2626]">2024â€“2028</span>
             </div>
 
             <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5 text-xs sm:mt-4 sm:grid-cols-1 sm:space-y-1 sm:text-sm">
@@ -112,7 +112,7 @@ export function HeroBento() {
                     href="https://thedygonalley.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline decoration-white/25 underline-offset-4 transition-colors hover:text-[#f26538]"
+                    className="underline decoration-white/25 underline-offset-4 transition-colors hover:text-[#dc2626]"
                   >
                     thedygonalley.com
                   </a>
@@ -132,7 +132,7 @@ export function HeroBento() {
               className="clay-tile group flex items-center justify-between gap-2 rounded-2xl p-3 transition-colors hover:border-white/25 sm:p-3.5"
             >
               <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] text-[#f26538] sm:h-9 sm:w-9">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] text-[#dc2626] sm:h-9 sm:w-9">
                   <Briefcase className="h-4 w-4" />
                 </span>
                 <div>

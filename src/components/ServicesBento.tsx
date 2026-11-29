@@ -32,9 +32,9 @@ export function ServicesBento({ onSelectService }: ServicesBentoProps) {
         {/* Sticky Left Anchor Panel (Modeled on DATJ Standard Panel) */}
         <div className="space-y-5 lg:sticky lg:top-28">
           <div className="flex items-center gap-3">
-            <span className="h-px w-6 bg-[#e85527]" />
-            <span className="font-mono text-[11px] font-semibold tracking-[0.24em] text-[#f26538] uppercase">
-              Services · DATJ Infotech
+            <span className="h-px w-6 bg-[#b91c1c]" />
+            <span className="font-mono text-[11px] font-semibold tracking-[0.24em] text-[#dc2626] uppercase">
+              Services Â· DATJ Infotech
             </span>
           </div>
 
@@ -44,21 +44,21 @@ export function ServicesBento({ onSelectService }: ServicesBentoProps) {
           </h2>
 
           <p className="max-w-md text-sm leading-relaxed text-zinc-300">
-            Independent end-to-end delivery under DATJ Infotech — taking your product from planning and clean UI through backend APIs, payment gateways, and live VPS deployment.
+            Independent end-to-end delivery under DATJ Infotech â€” taking your product from planning and clean UI through backend APIs, payment gateways, and live VPS deployment.
           </p>
 
           {/* Trust & Ownership Commitments */}
           <div className="space-y-2.5 pt-1">
             <div className="flex items-center gap-2.5 text-xs font-medium text-zinc-200">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#e85527]" />
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#b91c1c]" />
               <span>Full Ownership from UI Design to VPS &amp; DNS</span>
             </div>
             <div className="flex items-center gap-2.5 text-xs font-medium text-zinc-200">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#e85527]" />
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#b91c1c]" />
               <span>Server-Validated Checkout &amp; Razorpay Integration</span>
             </div>
             <div className="flex items-center gap-2.5 text-xs font-medium text-zinc-200">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#e85527]" />
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#b91c1c]" />
               <span>Direct Engineer Communication, Zero Middlemen</span>
             </div>
           </div>
@@ -92,7 +92,7 @@ export function ServicesBento({ onSelectService }: ServicesBentoProps) {
               >
                 {/* Header Row: Category + Large Index Number */}
                 <div className="mb-5 flex items-center justify-between border-b border-white/12 pb-4">
-                  <span className="font-mono text-[10px] font-semibold tracking-[0.22em] text-[#f26538] uppercase sm:text-[11px]">
+                  <span className="font-mono text-[10px] font-semibold tracking-[0.22em] text-[#dc2626] uppercase sm:text-[11px]">
                     {category}
                   </span>
                   <span className="font-mono text-2xl font-bold tracking-tight text-white/35 sm:text-3xl">
@@ -122,7 +122,7 @@ export function ServicesBento({ onSelectService }: ServicesBentoProps) {
                 {/* Footer Row: Dash Marker + Inquire Action */}
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/12 pt-4">
                   <div className="flex items-center gap-2.5 font-mono text-[10px] tracking-wider text-zinc-400 uppercase sm:text-[11px]">
-                    <span className="font-mono text-[#e85527]" aria-hidden="true">-</span>
+                    <span className="font-mono text-[#b91c1c]" aria-hidden="true">-</span>
                     <span>{service.deliverables[0]}</span>
                   </div>
 
@@ -132,7 +132,7 @@ export function ServicesBento({ onSelectService }: ServicesBentoProps) {
                     className="clay-pill inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium text-white"
                   >
                     Inquire
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[#f26538]" />
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#dc2626]" />
                   </button>
                 </div>
               </div>

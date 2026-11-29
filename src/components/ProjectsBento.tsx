@@ -36,26 +36,26 @@ function ProjectSchematic({
   const nodes =
     project.id === "dygon-alley"
       ? [
-          { tag: "01 / Edge", title: "Next.js · Vinext", sub: "Decoupled UI", highlight: false },
-          { tag: "02 / Core", title: "Prisma + Postgres", sub: "Linux VPS · API", highlight: true },
-          { tag: "03 / Ops", title: "Razorpay + Media", sub: "Cloudinary · SSL", highlight: false },
+          { tag: "01 / Edge", title: "Next.js Â· Vinext", sub: "Decoupled UI", highlight: false },
+          { tag: "02 / Core", title: "Prisma + Postgres", sub: "Linux VPS Â· API", highlight: true },
+          { tag: "03 / Ops", title: "Razorpay + Media", sub: "Cloudinary Â· SSL", highlight: false },
         ]
       : project.id === "exora"
         ? [
-            { tag: "01 / Store", title: "Next.js 16 · SWR", sub: "Zustand Cart", highlight: false },
+            { tag: "01 / Store", title: "Next.js 16 Â· SWR", sub: "Zustand Cart", highlight: false },
             { tag: "02 / Admin", title: "REST API + JWT", sub: "Cloudflare R2", highlight: true },
-            { tag: "03 / Data", title: "PostgreSQL 16", sub: "Prisma · Docker", highlight: false },
+            { tag: "03 / Data", title: "PostgreSQL 16", sub: "Prisma Â· Docker", highlight: false },
           ]
         : project.id === "kitty"
           ? [
               { tag: "01 / UI", title: "PyQt6 Vectors", sub: "QPainter Loop", highlight: false },
-              { tag: "02 / System", title: "Live Telemetry", sub: "CPU · RAM · GPU", highlight: true },
-              { tag: "03 / AI", title: "Multi-LLM", sub: "Gemini · Local", highlight: false },
+              { tag: "02 / System", title: "Live Telemetry", sub: "CPU Â· RAM Â· GPU", highlight: true },
+              { tag: "03 / AI", title: "Multi-LLM", sub: "Gemini Â· Local", highlight: false },
             ]
           : [
-              { tag: "01 / Pricing", title: "Bullion Engine", sub: "Wt × Rate + GST", highlight: false },
-              { tag: "02 / Trust", title: "BIS 916 · HUID", sub: "Hallmark Verify", highlight: true },
-              { tag: "03 / UI", title: "React 19 · Vite", sub: "Multi-Angle View", highlight: false },
+              { tag: "01 / Pricing", title: "Bullion Engine", sub: "Wt Ã— Rate + GST", highlight: false },
+              { tag: "02 / Trust", title: "BIS 916 Â· HUID", sub: "Hallmark Verify", highlight: true },
+              { tag: "03 / UI", title: "React 19 Â· Vite", sub: "Multi-Angle View", highlight: false },
             ];
 
   return (
@@ -69,14 +69,14 @@ function ProjectSchematic({
           key={node.tag}
           className={`rounded-2xl p-2.5 sm:p-3 ${
             node.highlight
-              ? "border border-[#e85527]/35 bg-[#e85527]/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
+              ? "border border-[#b91c1c]/35 bg-[#b91c1c]/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
               : "clay-tile"
           }`}
         >
           <div className="flex items-center justify-between gap-1">
             <span
               className={`font-mono text-[9px] uppercase sm:text-[10px] ${
-                node.highlight ? "text-[#ff7b52]" : "text-zinc-400"
+                node.highlight ? "text-[#ef4444]" : "text-zinc-400"
               }`}
             >
               {node.tag}
@@ -84,7 +84,7 @@ function ProjectSchematic({
             {idx === 0 ? (
               <Globe className="h-3 w-3 shrink-0 text-zinc-400" />
             ) : idx === 1 ? (
-              <Server className="h-3 w-3 shrink-0 text-[#f26538]" />
+              <Server className="h-3 w-3 shrink-0 text-[#dc2626]" />
             ) : (
               <Database className="h-3 w-3 shrink-0 text-zinc-400" />
             )}
@@ -120,7 +120,7 @@ function MobileProjectCard({
           <span
             className={`shrink-0 rounded-full px-2.5 py-0.5 font-mono text-[10px] ${
               project.isFlagship
-                ? "border border-[#e85527]/40 bg-[#e85527]/15 text-[#ff835c]"
+                ? "border border-[#b91c1c]/40 bg-[#b91c1c]/15 text-[#ef4444]"
                 : "border border-white/12 bg-white/[0.04] text-zinc-300"
             }`}
           >
@@ -224,7 +224,7 @@ function DesktopBentoCard({
                 <span
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10px] font-medium ${
                     project.isFlagship
-                      ? "border border-[#e85527]/40 bg-[#e85527]/15 text-[#ff835c]"
+                      ? "border border-[#b91c1c]/40 bg-[#b91c1c]/15 text-[#ef4444]"
                       : "clay-pill text-zinc-200"
                   }`}
                 >
@@ -269,7 +269,7 @@ function DesktopBentoCard({
                   Classification
                 </span>
                 <span className="mt-0.5 block truncate text-xs font-medium text-zinc-100">
-                  {project.category} · {project.isPrivateRepo ? "Client Prod" : "Public Code"}
+                  {project.category} Â· {project.isPrivateRepo ? "Client Prod" : "Public Code"}
                 </span>
               </div>
             </div>
@@ -285,7 +285,7 @@ function DesktopBentoCard({
                     key={point}
                     className="flex items-start gap-2.5 rounded-2xl border border-white/[0.08] bg-white/[0.025] px-3 py-2 text-xs leading-relaxed text-zinc-300"
                   >
-                    <span className="shrink-0 font-mono text-[#e85527]" aria-hidden="true">-&gt;</span>
+                    <span className="shrink-0 font-mono text-[#b91c1c]" aria-hidden="true">-&gt;</span>
                     <span>{point}</span>
                   </div>
                 )
@@ -303,7 +303,7 @@ function DesktopBentoCard({
                   {showAllNotes ? (
                     <ChevronUp className="h-3 w-3" />
                   ) : (
-                    <ChevronDown className="h-3 w-3 text-[#f26538]" />
+                    <ChevronDown className="h-3 w-3 text-[#dc2626]" />
                   )}
                 </button>
               )}
@@ -334,7 +334,7 @@ function DesktopBentoCard({
                 onClick={() => onInspect(project)}
                 className="clay-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium text-white"
               >
-                <Layers className="h-3.5 w-3.5 text-[#f26538]" />
+                <Layers className="h-3.5 w-3.5 text-[#dc2626]" />
                 {project.architecture ? "Architecture" : "More Details"}
               </button>
 
@@ -380,7 +380,7 @@ export function ProjectsBento() {
     <section id="work" className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-7 sm:px-6 sm:py-12">
       <div className="mb-5 flex flex-col justify-between gap-3 sm:mb-6 sm:flex-row sm:items-end">
         <div>
-          <p className="font-mono text-xs tracking-widest text-[#f26538] uppercase">
+          <p className="font-mono text-xs tracking-widest text-[#dc2626] uppercase">
             Selected Work
           </p>
           <h2 className="mt-1 text-2xl font-semibold tracking-[-0.025em] text-white sm:text-3xl">
@@ -471,7 +471,7 @@ export function ProjectsBento() {
           >
             <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
               <div>
-                <span className="font-mono text-[11px] text-[#f26538] uppercase">
+                <span className="font-mono text-[11px] text-[#dc2626] uppercase">
                   {selectedProject.architecture
                     ? "System Architecture & Details"
                     : "Project Details"}
@@ -526,7 +526,7 @@ export function ProjectsBento() {
                     key={layer.layer}
                     className="clay-tile flex items-start gap-3.5 rounded-2xl p-3.5"
                   >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] font-mono text-xs text-[#f26538]">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] font-mono text-xs text-[#dc2626]">
                       {idx === 0 ? (
                         <Cpu className="h-4 w-4" />
                       ) : idx === 1 ? (
@@ -553,7 +553,7 @@ export function ProjectsBento() {
               <ul className="mt-2.5 space-y-2 text-xs leading-relaxed text-zinc-300 sm:text-sm">
                 {selectedProject.highlights.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
-                    <span className="shrink-0 font-mono text-[#e85527]" aria-hidden="true">-&gt;</span>
+                    <span className="shrink-0 font-mono text-[#b91c1c]" aria-hidden="true">-&gt;</span>
                     <span>{item}</span>
                   </li>
                 ))}

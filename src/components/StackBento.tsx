@@ -108,12 +108,12 @@ export function StackBento() {
                 onBlur={() => setHoveredName(null)}
                 onClick={() => setHoveredName(col.a.name)}
                 style={{ animationDelay: `${col.delayA}s` }}
-                className="animate-dna-helix-3d absolute left-[25%] -ml-6 flex h-12 w-12 items-center justify-center text-zinc-100 transition-colors hover:text-[#f26538] focus:text-[#f26538] focus:outline-none sm:-ml-7 sm:h-14 sm:w-14"
+                className="animate-dna-helix-3d absolute left-[25%] -ml-6 flex h-12 w-12 items-center justify-center text-zinc-100 transition-colors hover:text-[#dc2626] focus:text-[#dc2626] focus:outline-none sm:-ml-7 sm:h-14 sm:w-14"
               >
                 <TechLogoIcon iconKey={col.a.iconKey} className="h-10 w-10 sm:h-12 sm:w-12" />
               </button>
 
-              {/* Strand B Bare 3D Logo (Right quarter of column, 180° Counter-Phase) */}
+              {/* Strand B Bare 3D Logo (Right quarter of column, 180Â° Counter-Phase) */}
               <button
                 type="button"
                 title={col.b.name}
@@ -124,7 +124,7 @@ export function StackBento() {
                 onBlur={() => setHoveredName(null)}
                 onClick={() => setHoveredName(col.b.name)}
                 style={{ animationDelay: `${col.delayB}s` }}
-                className="animate-dna-helix-3d absolute left-[75%] -ml-6 flex h-12 w-12 items-center justify-center text-zinc-300 transition-colors hover:text-[#f26538] focus:text-[#f26538] focus:outline-none sm:-ml-7 sm:h-14 sm:w-14"
+                className="animate-dna-helix-3d absolute left-[75%] -ml-6 flex h-12 w-12 items-center justify-center text-zinc-300 transition-colors hover:text-[#dc2626] focus:text-[#dc2626] focus:outline-none sm:-ml-7 sm:h-14 sm:w-14"
               >
                 <TechLogoIcon iconKey={col.b.iconKey} className="h-10 w-10 sm:h-12 sm:w-12" />
               </button>

@@ -52,14 +52,14 @@ export function LivePreviewFrame({ url, title }: LivePreviewFrameProps) {
             <span className="h-2 w-2 rounded-full bg-white/20" />
           </div>
           <span className="inline-flex min-w-0 items-center gap-1.5 rounded-full border border-white/10 bg-black/45 px-2.5 py-0.5 font-mono text-[10px] text-zinc-300">
-            <Globe className="h-2.5 w-2.5 shrink-0 text-[#f26538]" />
+            <Globe className="h-2.5 w-2.5 shrink-0 text-[#dc2626]" />
             <span className="truncate">{displayHost}</span>
           </span>
         </div>
 
         <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-zinc-300 transition-colors group-hover:border-white/25 group-hover:text-white">
           Visit
-          <ExternalLink className="h-2.5 w-2.5 text-[#f26538]" />
+          <ExternalLink className="h-2.5 w-2.5 text-[#dc2626]" />
         </span>
       </div>
 
@@ -70,7 +70,7 @@ export function LivePreviewFrame({ url, title }: LivePreviewFrameProps) {
       >
         {!loaded && (
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-zinc-950/90 text-center">
-            <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/20 border-t-[#e85527]" />
+            <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/20 border-t-[#b91c1c]" />
             <span className="font-mono text-[11px] text-zinc-400">
               Loading live {displayHost}...
             </span>

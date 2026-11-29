@@ -106,8 +106,8 @@ export function SpatialCursor() {
       dot.style.transform = `translate3d(${dotX}px, ${dotY}px, 0) translate(-50%, -50%) scale(${currentDotScale.toFixed(3)})`;
 
       if (isHovering && !isPressed) {
-        ring.style.borderColor = "rgba(232, 85, 39, 0.85)";
-        ring.style.backgroundColor = "rgba(232, 85, 39, 0.08)";
+        ring.style.borderColor = "rgba(185, 28, 28, 0.85)";
+        ring.style.backgroundColor = "rgba(185, 28, 28, 0.08)";
       } else {
         ring.style.borderColor = "rgba(255, 255, 255, 0.55)";
         ring.style.backgroundColor = "rgba(255, 255, 255, 0.04)";
@@ -142,7 +142,7 @@ export function SpatialCursor() {
       <div
         ref={dotRef}
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-[9999] h-2 w-2 rounded-full bg-[#e85527] opacity-0 will-change-transform"
+        className="pointer-events-none fixed top-0 left-0 z-[9999] h-2 w-2 rounded-full bg-[#b91c1c] opacity-0 will-change-transform"
       />
     </>
   );
