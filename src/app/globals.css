@@ -165,12 +165,12 @@ body {
 }
 
 .dna-track {
-  --dna-amp: 86px;
+  --dna-amp: 96px;
 }
 
 @media (min-width: 640px) {
   .dna-track {
-    --dna-amp: 118px;
+    --dna-amp: 142px;
   }
 }
 
@@ -185,19 +185,19 @@ body {
   }
   25% {
     transform: translate3d(0, var(--dna-amp), 0) scale(0.96);
-    opacity: 0.82;
+    opacity: 0.85;
     filter: blur(0px);
     z-index: 20;
   }
   50% {
-    transform: translate3d(0, 0px, 0) scale(0.72);
-    opacity: 0.28;
-    filter: blur(1.2px);
+    transform: translate3d(0, 0px, 0) scale(0.65);
+    opacity: 0.22;
+    filter: blur(1.4px);
     z-index: 10;
   }
   75% {
     transform: translate3d(0, calc(var(--dna-amp) * -1), 0) scale(0.96);
-    opacity: 0.82;
+    opacity: 0.85;
     filter: blur(0px);
     z-index: 20;
   }

@@ -69,7 +69,7 @@ export function StackBento() {
       a: HELIX_ITEMS[idx],
       b: HELIX_ITEMS[idx + PAIR_COUNT],
       delayA: -(idx * STEP_DELAY_SEC),
-      delayB: -((idx + 0.5) * STEP_DELAY_SEC + ORBIT_DURATION_SEC / 2),
+      delayB: -(idx * STEP_DELAY_SEC + ORBIT_DURATION_SEC / 2),
     }));
     return [...singleSet, ...singleSet];
   }, []);
@@ -91,13 +91,13 @@ export function StackBento() {
           className="pointer-events-none absolute inset-y-0 right-0 z-40 w-8 bg-gradient-to-l from-[#09090b] to-transparent sm:w-16"
         />
 
-        <div className="animate-dna-marquee flex h-[300px] w-max items-center sm:h-[410px]">
+        <div className="animate-dna-marquee flex h-[330px] w-max items-center sm:h-[460px]">
           {columns.map((col, loopIdx) => (
             <div
               key={`${col.idx}-${loopIdx}`}
-              className="relative flex h-full w-[144px] shrink-0 items-center sm:w-[184px]"
+              className="relative flex h-full w-[116px] shrink-0 items-center sm:w-[148px]"
             >
-              {/* Strand A Bare 3D Logo (Shared center -> crosses Strand B in true DNA helix) */}
+              {/* Strand A Bare 3D Logo (Shared X & Y center -> overlaps Strand B in 3D) */}
               <button
                 type="button"
                 title={col.a.name}
@@ -108,12 +108,12 @@ export function StackBento() {
                 onBlur={() => setHoveredName(null)}
                 onClick={() => setHoveredName(col.a.name)}
                 style={{ animationDelay: `${col.delayA}s` }}
-                className="animate-dna-helix-3d absolute top-1/2 left-[25%] -mt-8 -ml-8 flex h-16 w-16 items-center justify-center text-zinc-100 transition-colors hover:text-[#dc2626] focus:text-[#dc2626] focus:outline-none sm:-mt-10 sm:-ml-10 sm:h-20 sm:w-20"
+                className="animate-dna-helix-3d absolute top-1/2 left-1/2 -mt-8 -ml-8 flex h-16 w-16 items-center justify-center text-zinc-100 transition-colors hover:text-[#dc2626] focus:text-[#dc2626] focus:outline-none sm:-mt-10 sm:-ml-10 sm:h-20 sm:w-20"
               >
                 <TechLogoIcon iconKey={col.a.iconKey} className="h-12 w-12 sm:h-16 sm:w-16" />
               </button>
 
-              {/* Strand B Bare 3D Logo (180° Counter-Phase crossing Strand A) */}
+              {/* Strand B Bare 3D Logo (180° Counter-Phase overlapping Strand A) */}
               <button
                 type="button"
                 title={col.b.name}
@@ -124,7 +124,7 @@ export function StackBento() {
                 onBlur={() => setHoveredName(null)}
                 onClick={() => setHoveredName(col.b.name)}
                 style={{ animationDelay: `${col.delayB}s` }}
-                className="animate-dna-helix-3d absolute top-1/2 left-[75%] -mt-8 -ml-8 flex h-16 w-16 items-center justify-center text-zinc-300 transition-colors hover:text-[#dc2626] focus:text-[#dc2626] focus:outline-none sm:-mt-10 sm:-ml-10 sm:h-20 sm:w-20"
+                className="animate-dna-helix-3d absolute top-1/2 left-1/2 -mt-8 -ml-8 flex h-16 w-16 items-center justify-center text-zinc-300 transition-colors hover:text-[#dc2626] focus:text-[#dc2626] focus:outline-none sm:-mt-10 sm:-ml-10 sm:h-20 sm:w-20"
               >
                 <TechLogoIcon iconKey={col.b.iconKey} className="h-12 w-12 sm:h-16 sm:w-16" />
               </button>
