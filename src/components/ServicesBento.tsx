@@ -34,7 +34,7 @@ export function ServicesBento({ onSelectService }: ServicesBentoProps) {
           <div className="flex items-center gap-3">
             <span className="h-px w-6 bg-[#b91c1c]" />
             <span className="font-mono text-[11px] font-semibold tracking-[0.24em] text-[#dc2626] uppercase">
-              Services Â· DATJ Infotech
+              Services · DATJ Infotech
             </span>
           </div>
 
@@ -44,7 +44,7 @@ export function ServicesBento({ onSelectService }: ServicesBentoProps) {
           </h2>
 
           <p className="max-w-md text-sm leading-relaxed text-zinc-300">
-            Independent end-to-end delivery under DATJ Infotech â€” taking your product from planning and clean UI through backend APIs, payment gateways, and live VPS deployment.
+            Independent end-to-end delivery under DATJ Infotech — taking your product from planning and clean UI through backend APIs, payment gateways, and live VPS deployment.
           </p>
 
           {/* Trust & Ownership Commitments */}

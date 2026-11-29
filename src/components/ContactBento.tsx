@@ -68,7 +68,7 @@ export function ContactBento({
           access_key: accessKey,
           name,
           email,
-          subject: `[Portfolio Â· ${resolvedType}] ${subject || "New Inquiry"}`,
+          subject: `[Portfolio · ${resolvedType}] ${subject || "New Inquiry"}`,
           inquiry_type: resolvedType,
           message,
           from_name: "Harsh Bhayani Portfolio",
@@ -176,7 +176,7 @@ export function ContactBento({
 
           <div className="mt-4 flex items-center gap-2 border-t border-white/10 pt-3.5 text-xs text-zinc-400 sm:mt-6 sm:pt-4">
             <MapPin className="h-3.5 w-3.5 text-[#dc2626]" />
-            <span>{PROFILE.location} Â· Remote &amp; Worldwide</span>
+            <span>{PROFILE.location} · Remote &amp; Worldwide</span>
           </div>
         </div>
 
@@ -297,7 +297,7 @@ export function ContactBento({
       {/* Minimal Architectural Footer */}
       <footer className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-zinc-500 sm:flex-row">
         <p>
-          Â© 2026 {PROFILE.name} Â· {PROFILE.brandName}
+          © 2026 {PROFILE.name} · {PROFILE.brandName}
         </p>
         <p className="font-mono text-[11px]">
           Built with Next.js, TypeScript &amp; Tailwind CSS

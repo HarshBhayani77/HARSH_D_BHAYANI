@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Harsh Bhayani â€” Software Developer & Product Builder",
+  title: "Harsh Bhayani — Software Developer & Product Builder",
   description:
-    "Portfolio of Harsh Bhayani â€” Computer Engineering student (2024â€“2028) and independent full-stack developer (DATJ Infotech) building production web apps, e-commerce systems, and AI-powered tools.",
+    "Portfolio of Harsh Bhayani — Computer Engineering student (2024–2028) and independent full-stack developer (DATJ Infotech) building production web apps, e-commerce systems, and AI-powered tools.",
   keywords: [
     "Harsh Bhayani",
     "Software Developer",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     "E-commerce Development",
   ],
   openGraph: {
-    title: "Harsh Bhayani â€” Software Developer & Product Builder",
+    title: "Harsh Bhayani — Software Developer & Product Builder",
     description:
       "Production web applications, e-commerce platforms, APIs, VPS infrastructure, and AI-powered tools.",
     type: "website",

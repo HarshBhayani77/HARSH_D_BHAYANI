@@ -89,7 +89,7 @@ export function HeroBento() {
               <span className="font-mono text-[11px] tracking-wider text-zinc-400 uppercase">
                 Profile Index
               </span>
-              <span className="font-mono text-[11px] text-[#dc2626]">2024â€“2028</span>
+              <span className="font-mono text-[11px] text-[#dc2626]">2024–2028</span>
             </div>
 
             <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5 text-xs sm:mt-4 sm:grid-cols-1 sm:space-y-1 sm:text-sm">

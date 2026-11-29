@@ -36,26 +36,26 @@ function ProjectSchematic({
   const nodes =
     project.id === "dygon-alley"
       ? [
-          { tag: "01 / Edge", title: "Next.js Â· Vinext", sub: "Decoupled UI", highlight: false },
-          { tag: "02 / Core", title: "Prisma + Postgres", sub: "Linux VPS Â· API", highlight: true },
-          { tag: "03 / Ops", title: "Razorpay + Media", sub: "Cloudinary Â· SSL", highlight: false },
+          { tag: "01 / Edge", title: "Next.js · Vinext", sub: "Decoupled UI", highlight: false },
+          { tag: "02 / Core", title: "Prisma + Postgres", sub: "Linux VPS · API", highlight: true },
+          { tag: "03 / Ops", title: "Razorpay + Media", sub: "Cloudinary · SSL", highlight: false },
         ]
       : project.id === "exora"
         ? [
-            { tag: "01 / Store", title: "Next.js 16 Â· SWR", sub: "Zustand Cart", highlight: false },
+            { tag: "01 / Store", title: "Next.js 16 · SWR", sub: "Zustand Cart", highlight: false },
             { tag: "02 / Admin", title: "REST API + JWT", sub: "Cloudflare R2", highlight: true },
-            { tag: "03 / Data", title: "PostgreSQL 16", sub: "Prisma Â· Docker", highlight: false },
+            { tag: "03 / Data", title: "PostgreSQL 16", sub: "Prisma · Docker", highlight: false },
           ]
         : project.id === "kitty"
           ? [
               { tag: "01 / UI", title: "PyQt6 Vectors", sub: "QPainter Loop", highlight: false },
-              { tag: "02 / System", title: "Live Telemetry", sub: "CPU Â· RAM Â· GPU", highlight: true },
-              { tag: "03 / AI", title: "Multi-LLM", sub: "Gemini Â· Local", highlight: false },
+              { tag: "02 / System", title: "Live Telemetry", sub: "CPU · RAM · GPU", highlight: true },
+              { tag: "03 / AI", title: "Multi-LLM", sub: "Gemini · Local", highlight: false },
             ]
           : [
-              { tag: "01 / Pricing", title: "Bullion Engine", sub: "Wt Ã— Rate + GST", highlight: false },
-              { tag: "02 / Trust", title: "BIS 916 Â· HUID", sub: "Hallmark Verify", highlight: true },
-              { tag: "03 / UI", title: "React 19 Â· Vite", sub: "Multi-Angle View", highlight: false },
+              { tag: "01 / Pricing", title: "Bullion Engine", sub: "Wt × Rate + GST", highlight: false },
+              { tag: "02 / Trust", title: "BIS 916 · HUID", sub: "Hallmark Verify", highlight: true },
+              { tag: "03 / UI", title: "React 19 · Vite", sub: "Multi-Angle View", highlight: false },
             ];
 
   return (
@@ -269,7 +269,7 @@ function DesktopBentoCard({
                   Classification
                 </span>
                 <span className="mt-0.5 block truncate text-xs font-medium text-zinc-100">
-                  {project.category} Â· {project.isPrivateRepo ? "Client Prod" : "Public Code"}
+                  {project.category} · {project.isPrivateRepo ? "Client Prod" : "Public Code"}
                 </span>
               </div>
             </div>

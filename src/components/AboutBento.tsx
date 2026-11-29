@@ -65,7 +65,7 @@ export function AboutBento() {
         {mobileTab === "leadership" && (
           <div className="spatial-glass space-y-2.5 rounded-[24px] p-5">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[11px] text-zinc-400">Volunteering Â· SSASIT</span>
+              <span className="font-mono text-[11px] text-zinc-400">Volunteering · SSASIT</span>
               <a
                 href={PROFILE.linkedin}
                 target="_blank"
@@ -138,7 +138,7 @@ export function AboutBento() {
                     Campus Technical Leadership
                   </h3>
                   <p className="font-mono text-[11px] text-zinc-400">
-                    Volunteering Roles Â· Verified on LinkedIn
+                    Volunteering Roles · Verified on LinkedIn
                   </p>
                 </div>
               </div>

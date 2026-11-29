@@ -78,17 +78,17 @@ export function StackBento() {
     <section
       id="stack"
       aria-label="Technical Stack"
-      className="relative mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-6 sm:px-6 sm:py-10"
+      className="relative w-full scroll-mt-24 py-6 sm:py-10"
     >
-      {/* Boxless, headingless 3D DNA logo stream directly on the canvas */}
-      <div className="dna-track relative overflow-hidden">
+      {/* Boxless, headingless 3D DNA logo stream full-bleed across the screen */}
+      <div className="dna-track relative w-full overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-40 w-12 bg-gradient-to-r from-[#09090b] to-transparent sm:w-24"
+          className="pointer-events-none absolute inset-y-0 left-0 z-40 w-8 bg-gradient-to-r from-[#09090b] to-transparent sm:w-16"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-40 w-12 bg-gradient-to-l from-[#09090b] to-transparent sm:w-24"
+          className="pointer-events-none absolute inset-y-0 right-0 z-40 w-8 bg-gradient-to-l from-[#09090b] to-transparent sm:w-16"
         />
 
         <div className="animate-dna-marquee flex h-[232px] w-max items-center sm:h-[268px]">
@@ -113,7 +113,7 @@ export function StackBento() {
                 <TechLogoIcon iconKey={col.a.iconKey} className="h-10 w-10 sm:h-12 sm:w-12" />
               </button>
 
-              {/* Strand B Bare 3D Logo (Right quarter of column, 180Â° Counter-Phase) */}
+              {/* Strand B Bare 3D Logo (Right quarter of column, 180° Counter-Phase) */}
               <button
                 type="button"
                 title={col.b.name}
