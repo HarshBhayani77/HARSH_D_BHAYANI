@@ -91,13 +91,13 @@ export function StackBento() {
           className="pointer-events-none absolute inset-y-0 right-0 z-40 w-8 bg-gradient-to-l from-[#09090b] to-transparent sm:w-16"
         />
 
-        <div className="animate-dna-marquee flex h-[288px] w-max items-center sm:h-[372px]">
+        <div className="animate-dna-marquee flex h-[300px] w-max items-center sm:h-[410px]">
           {columns.map((col, loopIdx) => (
             <div
               key={`${col.idx}-${loopIdx}`}
               className="relative flex h-full w-[144px] shrink-0 items-center sm:w-[184px]"
             >
-              {/* Strand A Bare 3D Logo (Upper Track) */}
+              {/* Strand A Bare 3D Logo (Shared center -> crosses Strand B in true DNA helix) */}
               <button
                 type="button"
                 title={col.a.name}
@@ -108,12 +108,12 @@ export function StackBento() {
                 onBlur={() => setHoveredName(null)}
                 onClick={() => setHoveredName(col.a.name)}
                 style={{ animationDelay: `${col.delayA}s` }}
-                className="animate-dna-helix-3d absolute top-[27%] left-[25%] -mt-8 -ml-8 flex h-16 w-16 items-center justify-center text-zinc-100 transition-colors hover:text-[#dc2626] focus:text-[#dc2626] focus:outline-none sm:-mt-10 sm:-ml-10 sm:h-20 sm:w-20"
+                className="animate-dna-helix-3d absolute top-1/2 left-[25%] -mt-8 -ml-8 flex h-16 w-16 items-center justify-center text-zinc-100 transition-colors hover:text-[#dc2626] focus:text-[#dc2626] focus:outline-none sm:-mt-10 sm:-ml-10 sm:h-20 sm:w-20"
               >
                 <TechLogoIcon iconKey={col.a.iconKey} className="h-12 w-12 sm:h-16 sm:w-16" />
               </button>
 
-              {/* Strand B Bare 3D Logo (Lower Track, 180° Counter-Phase) */}
+              {/* Strand B Bare 3D Logo (180° Counter-Phase crossing Strand A) */}
               <button
                 type="button"
                 title={col.b.name}
@@ -124,7 +124,7 @@ export function StackBento() {
                 onBlur={() => setHoveredName(null)}
                 onClick={() => setHoveredName(col.b.name)}
                 style={{ animationDelay: `${col.delayB}s` }}
-                className="animate-dna-helix-3d absolute top-[73%] left-[75%] -mt-8 -ml-8 flex h-16 w-16 items-center justify-center text-zinc-300 transition-colors hover:text-[#dc2626] focus:text-[#dc2626] focus:outline-none sm:-mt-10 sm:-ml-10 sm:h-20 sm:w-20"
+                className="animate-dna-helix-3d absolute top-1/2 left-[75%] -mt-8 -ml-8 flex h-16 w-16 items-center justify-center text-zinc-300 transition-colors hover:text-[#dc2626] focus:text-[#dc2626] focus:outline-none sm:-mt-10 sm:-ml-10 sm:h-20 sm:w-20"
               >
                 <TechLogoIcon iconKey={col.b.iconKey} className="h-12 w-12 sm:h-16 sm:w-16" />
               </button>

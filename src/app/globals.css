@@ -164,31 +164,41 @@ body {
   }
 }
 
-/* True 3D helix orbit: y = sin(theta), depth/scale = cos(theta) */
+.dna-track {
+  --dna-amp: 86px;
+}
+
+@media (min-width: 640px) {
+  .dna-track {
+    --dna-amp: 118px;
+  }
+}
+
+/* True 3D crossing DNA double-helix orbit: y = sin(theta), depth/scale = cos(theta) */
 @keyframes dna-helix-3d {
   0%,
   100% {
-    transform: translate3d(0, 0px, 0) scale(1.2);
+    transform: translate3d(0, 0px, 0) scale(1.22);
     opacity: 1;
     filter: blur(0px);
     z-index: 30;
   }
   25% {
-    transform: translate3d(0, 36px, 0) scale(0.96);
-    opacity: 0.8;
-    filter: blur(0.15px);
+    transform: translate3d(0, var(--dna-amp), 0) scale(0.96);
+    opacity: 0.82;
+    filter: blur(0px);
     z-index: 20;
   }
   50% {
-    transform: translate3d(0, 0px, 0) scale(0.76);
-    opacity: 0.34;
-    filter: blur(1px);
+    transform: translate3d(0, 0px, 0) scale(0.72);
+    opacity: 0.28;
+    filter: blur(1.2px);
     z-index: 10;
   }
   75% {
-    transform: translate3d(0, -36px, 0) scale(0.96);
-    opacity: 0.8;
-    filter: blur(0.15px);
+    transform: translate3d(0, calc(var(--dna-amp) * -1), 0) scale(0.96);
+    opacity: 0.82;
+    filter: blur(0px);
     z-index: 20;
   }
 }
