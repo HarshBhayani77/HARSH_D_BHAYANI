@@ -56,9 +56,9 @@ const STRAND_B: HelixTechItem[] = [
 ];
 
 const TOTAL_COLS = 40;
-const ORBIT_DURATION_SEC = 9.6;
-const COLS_PER_WAVE = 10; // Exact divisor of TOTAL_COLS (40) for seamless loop
-const STEP_DELAY_SEC = ORBIT_DURATION_SEC / COLS_PER_WAVE; // 0.96s
+const ORBIT_DURATION_SEC = 10;
+const COLS_PER_WAVE = 10; // Exact divisor of TOTAL_COLS (40) and harmonically locked to 60s marquee
+const STEP_DELAY_SEC = ORBIT_DURATION_SEC / COLS_PER_WAVE; // 1.0s
 
 export function StackBento() {
   const [hoveredName, setHoveredName] = useState<string | null>(null);

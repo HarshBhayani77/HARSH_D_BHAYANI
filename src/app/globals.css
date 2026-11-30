@@ -174,7 +174,7 @@ body {
   }
 }
 
-/* True 3D crossing DNA double-helix orbit: y = sin(theta), depth/scale = cos(theta) */
+/* True 3D crossing DNA double-helix orbit: 8-point smooth sin(theta)/cos(theta) */
 @keyframes dna-helix-3d {
   0%,
   100% {
@@ -183,11 +183,23 @@ body {
     filter: blur(0px);
     z-index: 30;
   }
+  12.5% {
+    transform: translate3d(0, calc(var(--dna-amp) * 0.707), 0) scale(1.13);
+    opacity: 0.94;
+    filter: blur(0px);
+    z-index: 25;
+  }
   25% {
     transform: translate3d(0, var(--dna-amp), 0) scale(0.96);
-    opacity: 0.85;
+    opacity: 0.84;
     filter: blur(0px);
     z-index: 20;
+  }
+  37.5% {
+    transform: translate3d(0, calc(var(--dna-amp) * 0.707), 0) scale(0.79);
+    opacity: 0.48;
+    filter: blur(0.6px);
+    z-index: 15;
   }
   50% {
     transform: translate3d(0, 0px, 0) scale(0.65);
@@ -195,21 +207,33 @@ body {
     filter: blur(1.4px);
     z-index: 10;
   }
+  62.5% {
+    transform: translate3d(0, calc(var(--dna-amp) * -0.707), 0) scale(0.79);
+    opacity: 0.48;
+    filter: blur(0.6px);
+    z-index: 15;
+  }
   75% {
     transform: translate3d(0, calc(var(--dna-amp) * -1), 0) scale(0.96);
-    opacity: 0.85;
+    opacity: 0.84;
     filter: blur(0px);
     z-index: 20;
+  }
+  87.5% {
+    transform: translate3d(0, calc(var(--dna-amp) * -0.707), 0) scale(1.13);
+    opacity: 0.94;
+    filter: blur(0px);
+    z-index: 25;
   }
 }
 
 .animate-dna-marquee {
-  animation: dna-marquee 68s linear infinite;
+  animation: dna-marquee 60s linear infinite;
   will-change: transform;
 }
 
 .animate-dna-helix-3d {
-  animation: dna-helix-3d 9.6s linear infinite;
+  animation: dna-helix-3d 10s linear infinite;
   will-change: transform, opacity, filter;
 }
 
