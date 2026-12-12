@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { CommandPalette } from "@/components/CommandPalette";
+import { HeroParticleGlobe } from "@/components/HeroParticleGlobe";
 import { SpatialCursor } from "@/components/SpatialCursor";
 import { SpatialNav } from "@/components/SpatialNav";
 import { HeroBento } from "@/components/HeroBento";
@@ -13,6 +15,20 @@ import { ContactBento } from "@/components/ContactBento";
 export function PortfolioShell() {
   const [selectedSubject, setSelectedSubject] = useState("");
   const [inquiryType, setInquiryType] = useState("");
+  const [commandOpen, setCommandOpen] = useState(false);
+  const [hoverSurat, setHoverSurat] = useState(false);
+
+  useEffect(() => {
+    const handleGlobalShortcut = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setCommandOpen((prev) => !prev);
+      }
+    };
+
+    window.addEventListener("keydown", handleGlobalShortcut);
+    return () => window.removeEventListener("keydown", handleGlobalShortcut);
+  }, []);
 
   function handleSelectService(subject: string) {
     setSelectedSubject(subject);
@@ -23,10 +39,15 @@ export function PortfolioShell() {
 
   return (
     <div className="relative min-h-screen w-full">
+      <HeroParticleGlobe externalHot={hoverSurat} />
       <SpatialCursor />
-      <SpatialNav />
-      <main>
-        <HeroBento />
+      <SpatialNav onOpenCommand={() => setCommandOpen(true)} />
+      {commandOpen && <CommandPalette onClose={() => setCommandOpen(false)} />}
+      <main className="relative z-10 pb-20 md:pb-0">
+        <HeroBento
+          hoverSurat={hoverSurat}
+          onHoverSuratChange={setHoverSurat}
+        />
         <ProjectsBento />
         <StackBento />
         <ServicesBento onSelectService={handleSelectService} />

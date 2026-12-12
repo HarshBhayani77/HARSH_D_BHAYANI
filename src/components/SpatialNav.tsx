@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Command, Cpu, FolderKanban, Layers, Mail, Moon, Sun, User } from "lucide-react";
+import { HBLogo } from "@/components/HBLogo";
 import { PROFILE } from "@/data/portfolio";
+import { toggleTheme, useTheme } from "@/lib/theme";
 
 const NAV_LINKS = [
   { label: "Work", href: "#work" },
@@ -12,89 +13,167 @@ const NAV_LINKS = [
   { label: "Contact", href: "#contact" },
 ];
 
-export function SpatialNav() {
-  const [mobileOpen, setMobileOpen] = useState(false);
+interface SpatialNavProps {
+  onOpenCommand: () => void;
+}
+
+export function SpatialNav({ onOpenCommand }: SpatialNavProps) {
+  const theme = useTheme();
+  const isLight = theme === "light";
 
   return (
-    <header className="fixed inset-x-0 top-4 z-50 px-4 sm:px-6">
-      <div className="mx-auto max-w-6xl">
-        <nav
-          aria-label="Primary navigation"
-          className="spatial-glass flex items-center justify-between rounded-full px-3 py-2 sm:px-4"
-        >
+    <>
+      {/* Desktop & Tablet Top Floating Capsule Navbar */}
+      <header className="fixed inset-x-0 top-4 z-50 hidden px-4 sm:px-6 md:block">
+        <div className="mx-auto max-w-6xl">
+          <nav
+            aria-label="Primary navigation"
+            className="spatial-nav-glass flex items-center justify-between rounded-full px-4 py-2"
+          >
+            <a
+              href="#top"
+              className="flex items-center gap-2.5 rounded-full pr-2 transition-opacity hover:opacity-90"
+            >
+              <span className="clay-tile flex h-9 w-9 items-center justify-center rounded-full p-1.5">
+                <HBLogo className="h-full w-full" />
+              </span>
+              <div className="flex flex-col leading-none">
+                <span className="text-sm font-semibold tracking-tight text-zinc-950 dark:text-white">
+                  {PROFILE.name}
+                </span>
+                <span className="font-mono text-[10px] tracking-wide text-zinc-500 dark:text-zinc-400">
+                  DATJ INFOTECH
+                </span>
+              </div>
+            </a>
+
+            <div className="flex items-center gap-1">
+              {NAV_LINKS.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="rounded-full px-3.5 py-1.5 text-xs font-medium text-zinc-600 transition-colors hover:bg-zinc-950/[0.06] hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/[0.08] dark:hover:text-white"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={onOpenCommand}
+                aria-label="Open command menu (Cmd+K or Ctrl+K)"
+                title="Quick Command Menu (Ctrl+K / ⌘K)"
+                className="clay-pill inline-flex h-9 items-center gap-1.5 rounded-full px-3 font-mono text-xs font-medium text-zinc-700 hover:text-zinc-950 dark:text-zinc-200 dark:hover:text-white"
+              >
+                <Command className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400" />
+                <span>K</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={isLight ? "Switch to dark theme" : "Switch to white theme"}
+                title={isLight ? "Switch to Dark Theme" : "Switch to White Theme"}
+                className="clay-pill inline-flex h-9 w-9 items-center justify-center rounded-full text-[#dc2626] transition-colors hover:text-[#b91c1c]"
+              >
+                {isLight ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+              </button>
+
+              <a
+                href="#contact"
+                className="clay-pill-accent inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold tracking-tight"
+              >
+                Start a Project
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      {/* Mobile Icon-Only Floating Bottom Navigation Bar */}
+      <nav
+        aria-label="Mobile bottom navigation"
+        className="fixed inset-x-0 bottom-4 z-50 flex justify-center px-2 md:hidden"
+      >
+        <div className="spatial-nav-glass flex items-center gap-1 rounded-full px-2 py-1.5 sm:gap-1.5 sm:px-2.5 sm:py-2">
           <a
             href="#top"
-            className="flex items-center gap-2.5 rounded-full pr-2 transition-opacity hover:opacity-90"
+            aria-label="Home"
+            title="Home"
+            className="clay-tile flex h-9 w-9 items-center justify-center rounded-full p-1.5 sm:h-10 sm:w-10 sm:p-2"
           >
-            <span className="clay-tile flex h-9 w-9 items-center justify-center rounded-full font-mono text-xs font-semibold tracking-wider text-white">
-              {PROFILE.monogram}
-            </span>
-            <div className="flex flex-col leading-none">
-              <span className="text-sm font-semibold tracking-tight text-white">
-                {PROFILE.name}
-              </span>
-              <span className="font-mono text-[10px] tracking-wide text-zinc-400">
-                DATJ INFOTECH
-              </span>
-            </div>
+            <HBLogo className="h-full w-full" />
           </a>
 
-          <div className="hidden items-center gap-1 md:flex">
-            {NAV_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="rounded-full px-3.5 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:bg-white/[0.08] hover:text-white"
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
+          <a
+            href="#work"
+            aria-label="Selected Work"
+            title="Selected Work"
+            className="clay-pill flex h-9 w-9 items-center justify-center rounded-full text-zinc-700 hover:text-zinc-950 dark:text-zinc-200 dark:hover:text-white sm:h-10 sm:w-10"
+          >
+            <FolderKanban className="h-4 w-4" />
+          </a>
 
-          <div className="flex items-center gap-2">
-            <a
-              href="#contact"
-              className="clay-pill-accent hidden items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold tracking-tight sm:inline-flex"
-            >
-              Start a Project
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
+          <a
+            href="#stack"
+            aria-label="Tech Stack"
+            title="Tech Stack"
+            className="clay-pill flex h-9 w-9 items-center justify-center rounded-full text-zinc-700 hover:text-zinc-950 dark:text-zinc-200 dark:hover:text-white sm:h-10 sm:w-10"
+          >
+            <Cpu className="h-4 w-4" />
+          </a>
 
-            <button
-              type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
-              aria-label="Toggle menu"
-              aria-expanded={mobileOpen}
-              className="clay-pill inline-flex h-9 w-9 items-center justify-center rounded-full text-zinc-200 md:hidden"
-            >
-              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            </button>
-          </div>
-        </nav>
+          <a
+            href="#services"
+            aria-label="Services"
+            title="Services"
+            className="clay-pill flex h-9 w-9 items-center justify-center rounded-full text-zinc-700 hover:text-zinc-950 dark:text-zinc-200 dark:hover:text-white sm:h-10 sm:w-10"
+          >
+            <Layers className="h-4 w-4" />
+          </a>
 
-        {mobileOpen && (
-          <div className="spatial-glass mt-2 flex flex-col gap-1 rounded-3xl p-3 md:hidden">
-            {NAV_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-2xl px-4 py-2.5 text-sm font-medium text-zinc-200 transition-colors hover:bg-white/[0.08] hover:text-white"
-              >
-                {item.label}
-              </a>
-            ))}
-            <a
-              href="#contact"
-              onClick={() => setMobileOpen(false)}
-              className="clay-pill-accent mt-1 inline-flex items-center justify-center gap-1.5 rounded-2xl px-4 py-2.5 text-sm font-semibold"
-            >
-              Start a Project
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
-          </div>
-        )}
-      </div>
-    </header>
+          <a
+            href="#about"
+            aria-label="About"
+            title="About"
+            className="clay-pill flex h-9 w-9 items-center justify-center rounded-full text-zinc-700 hover:text-zinc-950 dark:text-zinc-200 dark:hover:text-white sm:h-10 sm:w-10"
+          >
+            <User className="h-4 w-4" />
+          </a>
+
+          <button
+            type="button"
+            onClick={onOpenCommand}
+            aria-label="Open Quick Menu"
+            title="Quick Menu"
+            className="clay-pill flex h-9 w-9 items-center justify-center rounded-full text-zinc-700 hover:text-zinc-950 dark:text-zinc-200 dark:hover:text-white sm:h-10 sm:w-10"
+          >
+            <Command className="h-4 w-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isLight ? "Switch to dark theme" : "Switch to white theme"}
+            title={isLight ? "Switch to Dark Theme" : "Switch to White Theme"}
+            className="clay-pill flex h-9 w-9 items-center justify-center rounded-full text-[#dc2626] transition-colors hover:text-[#b91c1c] sm:h-10 sm:w-10"
+          >
+            {isLight ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+          </button>
+
+          <a
+            href="#contact"
+            aria-label="Contact"
+            title="Contact"
+            className="clay-pill-accent flex h-9 w-9 items-center justify-center rounded-full text-white sm:h-10 sm:w-10"
+          >
+            <Mail className="h-4 w-4" />
+          </a>
+        </div>
+      </nav>
+    </>
   );
 }

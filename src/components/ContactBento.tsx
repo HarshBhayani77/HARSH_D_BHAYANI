@@ -101,7 +101,7 @@ export function ContactBento({
         <p className="font-mono text-xs tracking-widest text-[#dc2626] uppercase">
           Contact
         </p>
-        <h2 className="mt-1 text-2xl font-semibold tracking-[-0.025em] text-white sm:text-3xl">
+        <h2 className="mt-1 text-2xl font-semibold tracking-[-0.025em] text-zinc-950 dark:text-white sm:text-3xl">
           Start a Project or Role Conversation
         </h2>
       </div>
@@ -110,8 +110,8 @@ export function ContactBento({
         {/* Direct Channels Card */}
         <div className="spatial-glass flex flex-col justify-between rounded-[26px] p-5 sm:rounded-[28px] sm:p-7 lg:col-span-5">
           <div>
-            <h3 className="text-base font-semibold text-white sm:text-lg">Direct Channels</h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-zinc-400 sm:mt-2 sm:text-sm">
+            <h3 className="text-base font-semibold text-zinc-950 dark:text-white sm:text-lg">Direct Channels</h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400 sm:mt-2 sm:text-sm">
               Available for freelance web &amp; e-commerce builds (via DATJ Infotech), remote collaborations, and software engineering internships.
             </p>
 
@@ -119,7 +119,7 @@ export function ContactBento({
               <div className="clay-tile flex items-center justify-between gap-2 rounded-2xl p-3 sm:p-3.5">
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="flex min-w-0 items-center gap-2.5 text-xs text-zinc-200 hover:text-white sm:gap-3 sm:text-sm"
+                  className="flex min-w-0 items-center gap-2.5 text-xs text-zinc-800 hover:text-zinc-950 dark:text-zinc-200 dark:hover:text-white sm:gap-3 sm:text-sm"
                 >
                   <Mail className="h-4 w-4 shrink-0 text-[#dc2626]" />
                   <span className="truncate font-mono text-xs sm:text-sm">{PROFILE.email}</span>
@@ -128,7 +128,7 @@ export function ContactBento({
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label="Copy email address"
-                  className="clay-pill inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] text-zinc-300"
+                  className="clay-pill inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] text-zinc-700 dark:text-zinc-300"
                 >
                   {copied ? (
                     <>
@@ -149,32 +149,32 @@ export function ContactBento({
                   href={PROFILE.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="clay-tile flex items-center justify-between rounded-2xl p-3 text-xs text-zinc-200 transition-colors hover:border-white/25 hover:text-white sm:p-3.5 sm:text-sm"
+                  className="clay-tile flex items-center justify-between rounded-2xl p-3 text-xs text-zinc-800 transition-colors hover:border-zinc-950/20 hover:text-zinc-950 dark:text-zinc-200 dark:hover:border-white/25 dark:hover:text-white sm:p-3.5 sm:text-sm"
                 >
                   <span className="flex items-center gap-2 sm:gap-3">
-                    <LinkedInIcon className="h-4 w-4 shrink-0 text-zinc-300" />
+                    <LinkedInIcon className="h-4 w-4 shrink-0 text-zinc-700 dark:text-zinc-300" />
                     <span className="truncate">LinkedIn</span>
                   </span>
-                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-zinc-500" />
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-zinc-400 dark:text-zinc-500" />
                 </a>
 
                 <a
                   href={PROFILE.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="clay-tile flex items-center justify-between rounded-2xl p-3 text-xs text-zinc-200 transition-colors hover:border-white/25 hover:text-white sm:p-3.5 sm:text-sm"
+                  className="clay-tile flex items-center justify-between rounded-2xl p-3 text-xs text-zinc-800 transition-colors hover:border-zinc-950/20 hover:text-zinc-950 dark:text-zinc-200 dark:hover:border-white/25 dark:hover:text-white sm:p-3.5 sm:text-sm"
                 >
                   <span className="flex items-center gap-2 sm:gap-3">
-                    <GitHubIcon className="h-4 w-4 shrink-0 text-zinc-300" />
+                    <GitHubIcon className="h-4 w-4 shrink-0 text-zinc-700 dark:text-zinc-300" />
                     <span className="truncate">GitHub</span>
                   </span>
-                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-zinc-500" />
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-zinc-400 dark:text-zinc-500" />
                 </a>
               </div>
             </div>
           </div>
 
-          <div className="mt-4 flex items-center gap-2 border-t border-white/10 pt-3.5 text-xs text-zinc-400 sm:mt-6 sm:pt-4">
+          <div className="mt-4 flex items-center gap-2 border-t border-zinc-950/10 pt-3.5 text-xs text-zinc-600 dark:border-white/10 dark:text-zinc-400 sm:mt-6 sm:pt-4">
             <MapPin className="h-3.5 w-3.5 text-[#dc2626]" />
             <span>{PROFILE.location} · Remote &amp; Worldwide</span>
           </div>
@@ -185,7 +185,7 @@ export function ContactBento({
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="name" className="mb-1.5 block font-mono text-[11px] text-zinc-400 uppercase">
+                <label htmlFor="name" className="mb-1.5 block font-mono text-[11px] text-zinc-600 uppercase dark:text-zinc-400">
                   Your Name
                 </label>
                 <input
@@ -196,12 +196,12 @@ export function ContactBento({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Alex Patel"
-                  className="w-full rounded-2xl border border-white/10 bg-black/45 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-[#b91c1c] focus:outline-none"
+                  className="w-full rounded-2xl border border-zinc-950/12 bg-white/80 px-4 py-3 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-[#b91c1c] focus:outline-none dark:border-white/10 dark:bg-black/45 dark:text-white dark:placeholder:text-zinc-600"
                 />
               </div>
 
               <div>
-                <label htmlFor="email" className="mb-1.5 block font-mono text-[11px] text-zinc-400 uppercase">
+                <label htmlFor="email" className="mb-1.5 block font-mono text-[11px] text-zinc-600 uppercase dark:text-zinc-400">
                   Email Address
                 </label>
                 <input
@@ -212,14 +212,14 @@ export function ContactBento({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@company.com"
-                  className="w-full rounded-2xl border border-white/10 bg-black/45 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-[#b91c1c] focus:outline-none"
+                  className="w-full rounded-2xl border border-zinc-950/12 bg-white/80 px-4 py-3 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-[#b91c1c] focus:outline-none dark:border-white/10 dark:bg-black/45 dark:text-white dark:placeholder:text-zinc-600"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="inquiryType" className="mb-1.5 block font-mono text-[11px] text-zinc-400 uppercase">
+                <label htmlFor="inquiryType" className="mb-1.5 block font-mono text-[11px] text-zinc-600 uppercase dark:text-zinc-400">
                   Inquiry Type
                 </label>
                 <input
@@ -229,12 +229,12 @@ export function ContactBento({
                   value={inquiryType}
                   onChange={(e) => onInquiryTypeChange(e.target.value)}
                   placeholder="Freelance / Internship / Collaboration"
-                  className="w-full rounded-2xl border border-white/10 bg-black/45 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-[#b91c1c] focus:outline-none"
+                  className="w-full rounded-2xl border border-zinc-950/12 bg-white/80 px-4 py-3 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-[#b91c1c] focus:outline-none dark:border-white/10 dark:bg-black/45 dark:text-white dark:placeholder:text-zinc-600"
                 />
               </div>
 
               <div>
-                <label htmlFor="subject" className="mb-1.5 block font-mono text-[11px] text-zinc-400 uppercase">
+                <label htmlFor="subject" className="mb-1.5 block font-mono text-[11px] text-zinc-600 uppercase dark:text-zinc-400">
                   Subject
                 </label>
                 <input
@@ -244,13 +244,13 @@ export function ContactBento({
                   value={subject}
                   onChange={(e) => onSubjectChange(e.target.value)}
                   placeholder="E-commerce build / Role inquiry"
-                  className="w-full rounded-2xl border border-white/10 bg-black/45 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-[#b91c1c] focus:outline-none"
+                  className="w-full rounded-2xl border border-zinc-950/12 bg-white/80 px-4 py-3 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-[#b91c1c] focus:outline-none dark:border-white/10 dark:bg-black/45 dark:text-white dark:placeholder:text-zinc-600"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="message" className="mb-1.5 block font-mono text-[11px] text-zinc-400 uppercase">
+              <label htmlFor="message" className="mb-1.5 block font-mono text-[11px] text-zinc-600 uppercase dark:text-zinc-400">
                 Project or Role Details
               </label>
               <textarea
@@ -261,7 +261,7 @@ export function ContactBento({
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Share your timeline, scope, or role details..."
-                className="w-full resize-none rounded-2xl border border-white/10 bg-black/45 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-[#b91c1c] focus:outline-none"
+                className="w-full resize-none rounded-2xl border border-zinc-950/12 bg-white/80 px-4 py-3 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-[#b91c1c] focus:outline-none dark:border-white/10 dark:bg-black/45 dark:text-white dark:placeholder:text-zinc-600"
               />
             </div>
 
@@ -269,8 +269,8 @@ export function ContactBento({
               <p
                 className={`rounded-2xl border px-4 py-2.5 text-xs ${
                   status === "error"
-                    ? "border-red-500/30 bg-red-500/10 text-red-200"
-                    : "border-[#b91c1c]/30 bg-[#b91c1c]/10 text-zinc-100"
+                    ? "border-red-500/35 bg-red-500/10 text-red-700 dark:border-red-500/30 dark:text-red-200"
+                    : "border-[#b91c1c]/30 bg-[#b91c1c]/10 text-zinc-900 dark:text-zinc-100"
                 }`}
               >
                 {statusMessage}
@@ -295,7 +295,7 @@ export function ContactBento({
       </div>
 
       {/* Minimal Architectural Footer */}
-      <footer className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-zinc-500 sm:flex-row">
+      <footer className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-zinc-950/10 pt-6 text-xs text-zinc-500 dark:border-white/10 sm:flex-row">
         <p>
           © 2026 {PROFILE.name} · {PROFILE.brandName}
         </p>

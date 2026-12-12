@@ -38,7 +38,16 @@ export function SpatialCursor() {
 
     const isInteractiveTarget = (target: EventTarget | null): boolean => {
       if (!(target instanceof Element)) return false;
-      return Boolean(target.closest("a, button, [role='button'], label, summary"));
+      return Boolean(
+        target.closest(
+          "a, button, [role='button'], label, summary, [data-cursor-hot='true']"
+        )
+      );
+    };
+
+    const isDraggingCanvas = (target: EventTarget | null): boolean => {
+      if (!(target instanceof Element)) return false;
+      return Boolean(target.closest("[data-cursor-drag='true']"));
     };
 
     const handleMouseMove = (event: MouseEvent) => {
@@ -62,7 +71,7 @@ export function SpatialCursor() {
       lastX = targetX;
       lastY = targetY;
 
-      isHovering = isInteractiveTarget(event.target);
+      isHovering = isInteractiveTarget(event.target) || isDraggingCanvas(event.target);
     };
 
     const handleMouseDown = () => {
@@ -108,6 +117,9 @@ export function SpatialCursor() {
       if (isHovering && !isPressed) {
         ring.style.borderColor = "rgba(185, 28, 28, 0.85)";
         ring.style.backgroundColor = "rgba(185, 28, 28, 0.08)";
+      } else if (document.documentElement.classList.contains("light")) {
+        ring.style.borderColor = "rgba(24, 24, 27, 0.45)";
+        ring.style.backgroundColor = "rgba(24, 24, 27, 0.04)";
       } else {
         ring.style.borderColor = "rgba(255, 255, 255, 0.55)";
         ring.style.backgroundColor = "rgba(255, 255, 255, 0.04)";
@@ -137,7 +149,7 @@ export function SpatialCursor() {
       <div
         ref={ringRef}
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-[9998] h-8 w-8 rounded-full border border-white/55 bg-white/[0.04] opacity-0 will-change-transform"
+        className="pointer-events-none fixed top-0 left-0 z-[9998] h-8 w-8 rounded-full border border-zinc-900/45 bg-zinc-900/[0.04] opacity-0 will-change-transform dark:border-white/55 dark:bg-white/[0.04]"
       />
       <div
         ref={dotRef}

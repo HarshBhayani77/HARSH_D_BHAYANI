@@ -91,11 +91,11 @@ export function StackBento() {
       <div className="dna-track relative w-full overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-40 w-8 bg-gradient-to-r from-[#09090b] to-transparent sm:w-16"
+          className="pointer-events-none absolute inset-y-0 left-0 z-40 w-8 bg-gradient-to-r from-[var(--bg-obsidian)] to-transparent sm:w-16"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-40 w-8 bg-gradient-to-l from-[#09090b] to-transparent sm:w-16"
+          className="pointer-events-none absolute inset-y-0 right-0 z-40 w-8 bg-gradient-to-l from-[var(--bg-obsidian)] to-transparent sm:w-16"
         />
 
         <div className="animate-dna-marquee flex h-[330px] w-max items-center sm:h-[460px]">
@@ -115,7 +115,9 @@ export function StackBento() {
                 onClick={() => setHoveredName(col.item.name)}
                 style={{ animationDelay: `${col.delay}s` }}
                 className={`animate-dna-helix-3d absolute top-1/2 left-1/2 -mt-8 -ml-8 flex h-16 w-16 items-center justify-center transition-colors hover:text-[#dc2626] focus:text-[#dc2626] focus:outline-none sm:-mt-10 sm:-ml-10 sm:h-20 sm:w-20 ${
-                  col.isStrandA ? "text-zinc-100" : "text-zinc-300"
+                  col.isStrandA
+                    ? "text-zinc-950 dark:text-zinc-100"
+                    : "text-zinc-700 dark:text-zinc-300"
                 }`}
               >
                 <TechLogoIcon iconKey={col.item.iconKey} className="h-12 w-12 sm:h-16 sm:w-16" />
@@ -127,7 +129,7 @@ export function StackBento() {
         {/* Subtle label appears only when hovering/tapping a logo */}
         <div className="pointer-events-none flex h-5 items-center justify-center">
           {hoveredName && (
-            <span className="font-mono text-[11px] tracking-wider text-zinc-400">
+            <span className="font-mono text-[11px] tracking-wider text-zinc-600 dark:text-zinc-400">
               {hoveredName}
             </span>
           )}

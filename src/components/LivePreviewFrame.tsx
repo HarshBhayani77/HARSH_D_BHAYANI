@@ -41,23 +41,23 @@ export function LivePreviewFrame({ url, title }: LivePreviewFrameProps) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Open ${title} live site`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-white/12 bg-zinc-950/90 shadow-[0_16px_36px_-16px_rgba(0,0,0,0.85)] transition-colors duration-200 hover:border-white/25"
+      className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-950/12 bg-white shadow-[0_14px_32px_-16px_rgba(9,9,11,0.16)] transition-colors duration-200 hover:border-zinc-950/25 dark:border-white/12 dark:bg-zinc-950/90 dark:shadow-[0_16px_36px_-16px_rgba(0,0,0,0.85)] dark:hover:border-white/25"
     >
       {/* Minimal Browser Chrome */}
-      <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-white/[0.03] px-3 py-2">
+      <div className="flex items-center justify-between gap-2 border-b border-zinc-950/10 bg-zinc-950/[0.03] px-3 py-2 dark:border-white/10 dark:bg-white/[0.03]">
         <div className="flex min-w-0 items-center gap-2">
           <div className="hidden items-center gap-1 sm:flex" aria-hidden="true">
-            <span className="h-2 w-2 rounded-full bg-white/20" />
-            <span className="h-2 w-2 rounded-full bg-white/20" />
-            <span className="h-2 w-2 rounded-full bg-white/20" />
+            <span className="h-2 w-2 rounded-full bg-zinc-950/20 dark:bg-white/20" />
+            <span className="h-2 w-2 rounded-full bg-zinc-950/20 dark:bg-white/20" />
+            <span className="h-2 w-2 rounded-full bg-zinc-950/20 dark:bg-white/20" />
           </div>
-          <span className="inline-flex min-w-0 items-center gap-1.5 rounded-full border border-white/10 bg-black/45 px-2.5 py-0.5 font-mono text-[10px] text-zinc-300">
+          <span className="inline-flex min-w-0 items-center gap-1.5 rounded-full border border-zinc-950/10 bg-zinc-950/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-zinc-700 dark:border-white/10 dark:bg-black/45 dark:text-zinc-300">
             <Globe className="h-2.5 w-2.5 shrink-0 text-[#dc2626]" />
             <span className="truncate">{displayHost}</span>
           </span>
         </div>
 
-        <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-zinc-300 transition-colors group-hover:border-white/25 group-hover:text-white">
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-zinc-950/10 bg-zinc-950/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-zinc-700 transition-colors group-hover:border-zinc-950/25 group-hover:text-zinc-950 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300 dark:group-hover:border-white/25 dark:group-hover:text-white">
           Visit
           <ExternalLink className="h-2.5 w-2.5 text-[#dc2626]" />
         </span>
@@ -66,12 +66,13 @@ export function LivePreviewFrame({ url, title }: LivePreviewFrameProps) {
       {/* Scaled 16:10 First-Section Viewport (Non-interactive preview; whole box links to live site) */}
       <div
         ref={containerRef}
-        className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-950"
+        style={{ contain: "strict", clipPath: "inset(0)" }}
+        className="relative isolate aspect-[16/10] w-full overflow-hidden bg-zinc-100 dark:bg-zinc-950"
       >
         {!loaded && (
-          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-zinc-950/90 text-center">
-            <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/20 border-t-[#b91c1c]" />
-            <span className="font-mono text-[11px] text-zinc-400">
+          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-zinc-100/95 text-center dark:bg-zinc-950/90">
+            <span className="h-4 w-4 animate-spin rounded-full border-2 border-zinc-950/15 border-t-[#b91c1c] dark:border-white/20" />
+            <span className="font-mono text-[11px] text-zinc-600 dark:text-zinc-400">
               Loading live {displayHost}...
             </span>
           </div>
@@ -91,7 +92,7 @@ export function LivePreviewFrame({ url, title }: LivePreviewFrameProps) {
             transform: `scale(${scale})`,
             transformOrigin: "top left",
           }}
-          className={`pointer-events-none border-0 bg-white transition-opacity duration-300 ${
+          className={`pointer-events-none absolute top-0 left-0 border-0 bg-white transition-opacity duration-300 ${
             loaded ? "opacity-100" : "opacity-0"
           }`}
         />

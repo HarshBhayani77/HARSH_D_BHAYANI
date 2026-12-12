@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -34,13 +35,19 @@ export const metadata: Metadata = {
   },
 };
 
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('hb-theme');var next=(t==='light'||t==='dark')?t:'dark';var r=document.documentElement;r.classList.remove('dark','light');r.classList.add(next);r.style.colorScheme=next;}catch(e){}})();`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
     >
-      <body className="spatial-canvas min-h-full flex flex-col text-zinc-100 selection:bg-[#b91c1c]/30 selection:text-white">
+      <body className="spatial-canvas min-h-full flex flex-col text-zinc-900 selection:bg-[#b91c1c]/20 selection:text-zinc-950 dark:text-zinc-100 dark:selection:bg-[#b91c1c]/30 dark:selection:text-white">
+        <Script id="hb-theme-init" strategy="beforeInteractive">
+          {THEME_INIT_SCRIPT}
+        </Script>
         {children}
       </body>
     </html>
