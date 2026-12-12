@@ -34,7 +34,7 @@ export function SpatialNav({ onOpenCommand }: SpatialNavProps) {
               href="#top"
               className="flex items-center gap-2.5 rounded-full pr-2 transition-opacity hover:opacity-90"
             >
-              <span className="clay-tile flex h-9 w-9 items-center justify-center rounded-full p-1.5">
+              <span className="clay-tile flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full">
                 <HBLogo className="h-full w-full" />
               </span>
               <div className="flex flex-col leading-none">
@@ -103,7 +103,7 @@ export function SpatialNav({ onOpenCommand }: SpatialNavProps) {
             href="#top"
             aria-label="Home"
             title="Home"
-            className="clay-tile flex h-9 w-9 items-center justify-center rounded-full p-1.5 sm:h-10 sm:w-10 sm:p-2"
+            className="clay-tile flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full sm:h-10 sm:w-10"
           >
             <HBLogo className="h-full w-full" />
           </a>
