@@ -7,11 +7,15 @@ import { PROFILE } from "@/data/portfolio";
 interface HeroBentoProps {
   hoverSurat?: boolean;
   onHoverSuratChange?: (active: boolean) => void;
+  showcaseMode?: "portrait" | "globe";
+  onShowcaseModeChange?: (mode: "portrait" | "globe") => void;
 }
 
 export function HeroBento({
   hoverSurat = false,
   onHoverSuratChange,
+  showcaseMode = "portrait",
+  onShowcaseModeChange,
 }: HeroBentoProps) {
   return (
     <section
@@ -25,14 +29,14 @@ export function HeroBento({
             <div className="flex items-center gap-2.5 font-mono text-[10px] tracking-widest uppercase sm:text-xs">
               <span className="font-semibold text-[#dc2626]">01</span>
               <span className="text-zinc-500 dark:text-zinc-400">
-                2024–2028 · SURAT, INDIA · DATJ INFOTECH
+                SURAT, INDIA · DATJ INFOTECH
               </span>
             </div>
 
             <h1 className="mt-2.5 text-3xl font-semibold tracking-[-0.035em] text-zinc-950 dark:text-white sm:mt-3 sm:text-5xl lg:text-[52px] lg:leading-[1.06]">
               {PROFILE.name}
               <span className="block text-zinc-500 dark:text-zinc-400">
-                Building production web apps &amp; commerce systems.
+                Production web apps &amp; commerce.
               </span>
             </h1>
 
@@ -64,17 +68,32 @@ export function HeroBento({
               <div className="pointer-events-auto flex flex-wrap items-center gap-2">
                 <button
                   type="button"
-                  data-cursor-hot="true"
-                  onMouseEnter={() => onHoverSuratChange?.(true)}
-                  onMouseLeave={() => onHoverSuratChange?.(false)}
-                  onFocus={() => onHoverSuratChange?.(true)}
-                  onBlur={() => onHoverSuratChange?.(false)}
-                  onClick={() => onHoverSuratChange?.(!hoverSurat)}
+                  onClick={() => {
+                    const next = showcaseMode === "portrait" ? "globe" : "portrait";
+                    if (next === "portrait") onHoverSuratChange?.(false);
+                    onShowcaseModeChange?.(next);
+                  }}
                   className="clay-pill inline-flex items-center gap-2 rounded-full px-3 py-1.5 font-mono text-[11px] font-medium text-zinc-800 transition-colors hover:border-[#b91c1c]/40 dark:text-zinc-200"
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-[#dc2626]" aria-hidden="true" />
-                  <span>Hover Surat</span>
+                  <span>{showcaseMode === "portrait" ? "3D Globe" : "3D Portrait"}</span>
                 </button>
+
+                {showcaseMode === "globe" && (
+                  <button
+                    type="button"
+                    data-cursor-hot="true"
+                    onMouseEnter={() => onHoverSuratChange?.(true)}
+                    onMouseLeave={() => onHoverSuratChange?.(false)}
+                    onFocus={() => onHoverSuratChange?.(true)}
+                    onBlur={() => onHoverSuratChange?.(false)}
+                    onClick={() => onHoverSuratChange?.(!hoverSurat)}
+                    className="clay-pill inline-flex items-center gap-2 rounded-full px-3 py-1.5 font-mono text-[11px] font-medium text-zinc-800 transition-colors hover:border-[#b91c1c]/40 dark:text-zinc-200"
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#dc2626]" aria-hidden="true" />
+                    <span>Hover Surat</span>
+                  </button>
+                )}
 
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-950/10 bg-white/70 px-2.5 py-1.5 font-mono text-[10px] text-zinc-600 backdrop-blur-md dark:border-white/10 dark:bg-zinc-950/60 dark:text-zinc-400 sm:px-3 sm:text-[11px]">
                   <MapPin className="h-3 w-3 text-[#dc2626]" />
@@ -159,7 +178,7 @@ export function HeroBento({
                 </span>
                 <div>
                   <p className="text-xs font-semibold text-zinc-950 dark:text-white sm:text-sm">Clients</p>
-                  <p className="hidden text-[11px] text-zinc-500 dark:text-zinc-400 sm:block">Stores, web apps &amp; VPS</p>
+                  <p className="hidden text-[11px] text-zinc-500 dark:text-zinc-400 sm:block">Web &amp; stores</p>
                 </div>
               </div>
               <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-zinc-950 dark:text-zinc-500 dark:group-hover:text-white" />
@@ -175,7 +194,7 @@ export function HeroBento({
                 </span>
                 <div>
                   <p className="text-xs font-semibold text-zinc-950 dark:text-white sm:text-sm">Recruiters</p>
-                  <p className="hidden text-[11px] text-zinc-500 dark:text-zinc-400 sm:block">Architecture, APIs &amp; code</p>
+                  <p className="hidden text-[11px] text-zinc-500 dark:text-zinc-400 sm:block">Systems &amp; code</p>
                 </div>
               </div>
               <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-zinc-950 dark:text-zinc-500 dark:group-hover:text-white" />

@@ -17,6 +17,7 @@ export function PortfolioShell() {
   const [inquiryType, setInquiryType] = useState("");
   const [commandOpen, setCommandOpen] = useState(false);
   const [hoverSurat, setHoverSurat] = useState(false);
+  const [showcaseMode, setShowcaseMode] = useState<"portrait" | "globe">("portrait");
 
   useEffect(() => {
     const handleGlobalShortcut = (event: KeyboardEvent) => {
@@ -39,7 +40,7 @@ export function PortfolioShell() {
 
   return (
     <div className="relative min-h-screen w-full">
-      <HeroParticleGlobe externalHot={hoverSurat} />
+      <HeroParticleGlobe externalHot={hoverSurat} showcaseMode={showcaseMode} />
       <SpatialCursor />
       <SpatialNav onOpenCommand={() => setCommandOpen(true)} />
       {commandOpen && <CommandPalette onClose={() => setCommandOpen(false)} />}
@@ -47,6 +48,8 @@ export function PortfolioShell() {
         <HeroBento
           hoverSurat={hoverSurat}
           onHoverSuratChange={setHoverSurat}
+          showcaseMode={showcaseMode}
+          onShowcaseModeChange={setShowcaseMode}
         />
         <ProjectsBento />
         <StackBento />

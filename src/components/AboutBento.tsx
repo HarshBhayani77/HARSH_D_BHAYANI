@@ -13,10 +13,10 @@ export function AboutBento() {
     <section id="about" className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-7 sm:px-6 sm:py-12">
       <div className="mb-4 sm:mb-6">
         <p className="font-mono text-xs tracking-widest text-[#dc2626] uppercase">
-          Background &amp; Credentials
+          Background
         </p>
         <h2 className="mt-1 text-2xl font-semibold tracking-[-0.025em] text-zinc-950 dark:text-white sm:text-3xl">
-          Education, Practice &amp; Leadership
+          Credentials &amp; Leadership
         </h2>
       </div>
 
@@ -57,7 +57,7 @@ export function AboutBento() {
             <p className="mt-1 text-xs text-zinc-700 dark:text-zinc-300">{PROFILE.education.institute}</p>
             <p className="mt-0.5 text-xs text-zinc-600 dark:text-zinc-400">{PROFILE.education.university}</p>
             <p className="mt-3 border-t border-zinc-950/10 pt-3 text-xs text-zinc-600 dark:border-white/10 dark:text-zinc-400">
-              Started hands-on software engineering and client builds in Semester 3 (2nd year).
+              Shipping production apps alongside coursework since Year 2.
             </p>
           </div>
         )}
@@ -90,7 +90,7 @@ export function AboutBento() {
             <div>
               <h3 className="text-sm font-semibold text-zinc-950 dark:text-white">{PROFILE.brandName}</h3>
               <p className="mt-1 text-xs leading-relaxed text-zinc-700 dark:text-zinc-300">
-                {PROFILE.brandNote} Operated independently alongside engineering studies and open to SWE internships.
+                {PROFILE.brandNote}
               </p>
             </div>
             <div className="border-t border-zinc-950/10 pt-3 dark:border-white/10">
@@ -122,7 +122,7 @@ export function AboutBento() {
           </div>
 
           <p className="mt-6 border-t border-zinc-950/10 pt-4 text-xs leading-relaxed text-zinc-600 dark:border-white/10 dark:text-zinc-400">
-            Started hands-on software engineering and client builds in Semester 3 (2nd year), balancing academic fundamentals with production deployments.
+            Shipping production apps alongside coursework since Year 2.
           </p>
         </div>
 
@@ -135,10 +135,10 @@ export function AboutBento() {
                 </span>
                 <div>
                   <h3 className="text-base font-semibold text-zinc-950 dark:text-white">
-                    Campus Technical Leadership
+                    Campus Leadership
                   </h3>
                   <p className="font-mono text-[11px] text-zinc-600 dark:text-zinc-400">
-                    Volunteering Roles · Verified on LinkedIn
+                    Volunteering · SSASIT
                   </p>
                 </div>
               </div>
@@ -186,7 +186,7 @@ export function AboutBento() {
             </div>
           </div>
           <p className="mt-4 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
-            {PROFILE.brandNote} Operated directly by Harsh Bhayani for local and remote client engagements while remaining open to software engineering internships and full-time roles.
+            {PROFILE.brandNote} Open to software engineering internships and full-time roles.
           </p>
         </div>
 

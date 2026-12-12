@@ -102,7 +102,7 @@ export function ContactBento({
           Contact
         </p>
         <h2 className="mt-1 text-2xl font-semibold tracking-[-0.025em] text-zinc-950 dark:text-white sm:text-3xl">
-          Start a Project or Role Conversation
+          Start a Conversation
         </h2>
       </div>
 
@@ -112,7 +112,7 @@ export function ContactBento({
           <div>
             <h3 className="text-base font-semibold text-zinc-950 dark:text-white sm:text-lg">Direct Channels</h3>
             <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400 sm:mt-2 sm:text-sm">
-              Available for freelance web &amp; e-commerce builds (via DATJ Infotech), remote collaborations, and software engineering internships.
+              Open for freelance builds (DATJ Infotech) and SWE roles.
             </p>
 
             <div className="mt-4 space-y-2.5 sm:mt-6 sm:space-y-3">

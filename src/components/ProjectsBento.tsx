@@ -3,8 +3,6 @@
 import { useState } from "react";
 import {
   ArrowUpRight,
-  ChevronDown,
-  ChevronUp,
   Cpu,
   Database,
   ExternalLink,
@@ -191,8 +189,7 @@ function DesktopBentoCard({
   spanClass: string;
   onInspect: (project: ProjectItem) => void;
 }) {
-  const [showAllNotes, setShowAllNotes] = useState(false);
-  const extraStackCount = Math.max(0, project.stack.length - 5);
+  const extraStackCount = Math.max(0, project.stack.length - 4);
   const isHorizontal = layout === "horizontal";
 
   return (
@@ -243,77 +240,35 @@ function DesktopBentoCard({
               </span>
             </div>
 
-            {/* Title & Summary */}
+            {/* Title & Concise Summary */}
             <h3 className="mt-3.5 text-2xl font-semibold tracking-[-0.02em] text-zinc-950 dark:text-white">
               {project.title}
             </h3>
-            <p className="mt-0.5 text-xs font-medium text-zinc-600 dark:text-zinc-400 sm:text-sm">
-              {project.subtitle}
-            </p>
-            <p className="mt-2.5 text-xs leading-relaxed text-zinc-700 dark:text-zinc-300 sm:text-sm">
+            <p className="mt-2 text-xs leading-relaxed text-zinc-700 dark:text-zinc-300 sm:text-sm">
               {project.summary}
             </p>
-
-            {/* Role & Classification Spec Strip */}
-            <div className="mt-4 grid grid-cols-1 gap-2 xl:grid-cols-2">
-              <div className="rounded-2xl border border-zinc-950/10 bg-zinc-950/[0.03] px-3 py-2 dark:border-white/10 dark:bg-black/35">
-                <span className="block font-mono text-[9px] tracking-wider text-zinc-500 uppercase">
-                  Role &amp; Ownership
-                </span>
-                <span className="mt-0.5 block truncate text-xs font-medium text-zinc-900 dark:text-zinc-100">
-                  {project.role}
-                </span>
-              </div>
-              <div className="rounded-2xl border border-zinc-950/10 bg-zinc-950/[0.03] px-3 py-2 dark:border-white/10 dark:bg-black/35">
-                <span className="block font-mono text-[9px] tracking-wider text-zinc-500 uppercase">
-                  Classification
-                </span>
-                <span className="mt-0.5 block truncate text-xs font-medium text-zinc-900 dark:text-zinc-100">
-                  {project.category} · {project.isPrivateRepo ? "Client Prod" : "Public Code"}
-                </span>
-              </div>
-            </div>
 
             {/* 3-Node Architecture Strip */}
             <ProjectSchematic project={project} compact={!isHorizontal} />
 
-            {/* Tactile Highlight Cards */}
-            <div className="mt-4 space-y-2">
-              {(showAllNotes ? project.highlights : project.highlights.slice(0, 2)).map(
-                (point) => (
-                  <div
-                    key={point}
-                    className="flex items-start gap-2.5 rounded-2xl border border-zinc-950/[0.08] bg-zinc-950/[0.025] px-3 py-2 text-xs leading-relaxed text-zinc-700 dark:border-white/[0.08] dark:bg-white/[0.025] dark:text-zinc-300"
-                  >
-                    <span className="shrink-0 font-mono text-[#b91c1c]" aria-hidden="true">-&gt;</span>
-                    <span>{point}</span>
-                  </div>
-                )
-              )}
-
-              {project.highlights.length > 2 && (
-                <button
-                  type="button"
-                  onClick={() => setShowAllNotes((prev) => !prev)}
-                  className="clay-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[10px] text-zinc-700 dark:text-zinc-300"
+            {/* Top 2 Engineering Highlights (Full details in modal) */}
+            <div className="mt-3.5 space-y-1.5">
+              {project.highlights.slice(0, 2).map((point) => (
+                <div
+                  key={point}
+                  className="flex items-start gap-2 rounded-xl border border-zinc-950/[0.08] bg-zinc-950/[0.025] px-3 py-1.5 text-xs leading-snug text-zinc-700 dark:border-white/[0.08] dark:bg-white/[0.025] dark:text-zinc-300"
                 >
-                  {showAllNotes
-                    ? "Show fewer notes"
-                    : `+${project.highlights.length - 2} more notes`}
-                  {showAllNotes ? (
-                    <ChevronUp className="h-3 w-3" />
-                  ) : (
-                    <ChevronDown className="h-3 w-3 text-[#dc2626]" />
-                  )}
-                </button>
-              )}
+                  <span className="shrink-0 font-mono text-[#b91c1c]" aria-hidden="true">-&gt;</span>
+                  <span>{point}</span>
+                </div>
+              ))}
             </div>
           </div>
 
           {/* Stack Chips & Action Dock */}
-          <div className="mt-5 space-y-3 border-t border-zinc-950/10 pt-4 dark:border-white/10">
+          <div className="mt-4 space-y-3 border-t border-zinc-950/10 pt-3.5 dark:border-white/10">
             <div className="flex flex-wrap gap-1.5">
-              {project.stack.slice(0, 5).map((tech) => (
+              {project.stack.slice(0, 4).map((tech) => (
                 <span
                   key={tech}
                   className="clay-pill rounded-full px-2.5 py-1 font-mono text-[10px] text-zinc-800 dark:text-zinc-200"
@@ -384,11 +339,8 @@ export function ProjectsBento() {
             Selected Work
           </p>
           <h2 className="mt-1 text-2xl font-semibold tracking-[-0.025em] text-zinc-950 dark:text-white sm:text-3xl">
-            Live Showcase &amp; Engineering Builds
+            Selected Engineering Work
           </h2>
-          <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400 sm:text-sm">
-            Click any live preview box to open the site, or inspect full engineering details below.
-          </p>
         </div>
 
         {/* Desktop Filter Pills */}

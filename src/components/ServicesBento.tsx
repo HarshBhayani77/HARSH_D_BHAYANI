@@ -44,22 +44,22 @@ export function ServicesBento({ onSelectService }: ServicesBentoProps) {
           </h2>
 
           <p className="max-w-md text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
-            Independent end-to-end delivery under DATJ Infotech — taking your product from planning and clean UI through backend APIs, payment gateways, and live VPS deployment.
+            End-to-end delivery via DATJ Infotech — from clean UI and APIs to Razorpay and live VPS deployment.
           </p>
 
           {/* Trust & Ownership Commitments */}
           <div className="space-y-2.5 pt-1">
             <div className="flex items-center gap-2.5 text-xs font-medium text-zinc-800 dark:text-zinc-200">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-[#b91c1c]" />
-              <span>Full Ownership from UI Design to VPS &amp; DNS</span>
+              <span>UI Design to VPS &amp; DNS Ownership</span>
             </div>
             <div className="flex items-center gap-2.5 text-xs font-medium text-zinc-800 dark:text-zinc-200">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-[#b91c1c]" />
-              <span>Server-Validated Checkout &amp; Razorpay Integration</span>
+              <span>Server-Validated Razorpay Checkout</span>
             </div>
             <div className="flex items-center gap-2.5 text-xs font-medium text-zinc-800 dark:text-zinc-200">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-[#b91c1c]" />
-              <span>Direct Engineer Communication, Zero Middlemen</span>
+              <span>Direct Engineer Communication</span>
             </div>
           </div>
 
@@ -69,7 +69,7 @@ export function ServicesBento({ onSelectService }: ServicesBentoProps) {
               onClick={() => onSelectService("General Project Inquiry")}
               className="clay-pill-accent inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-semibold sm:text-sm"
             >
-              Start a Project Conversation
+              Start a Project
               <ArrowUpRight className="h-4 w-4" />
             </button>
           </div>
@@ -119,13 +119,8 @@ export function ServicesBento({ onSelectService }: ServicesBentoProps) {
                   ))}
                 </ul>
 
-                {/* Footer Row: Dash Marker + Inquire Action */}
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-950/10 pt-4 dark:border-white/12">
-                  <div className="flex items-center gap-2.5 font-mono text-[10px] tracking-wider text-zinc-600 uppercase dark:text-zinc-400 sm:text-[11px]">
-                    <span className="font-mono text-[#b91c1c]" aria-hidden="true">-</span>
-                    <span>{service.deliverables[0]}</span>
-                  </div>
-
+                {/* Footer Row */}
+                <div className="mt-6 flex items-center justify-end border-t border-zinc-950/10 pt-4 dark:border-white/12">
                   <button
                     type="button"
                     onClick={() => onSelectService(service.inquirySubject)}

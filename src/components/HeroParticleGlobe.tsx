@@ -2,9 +2,17 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "@/lib/theme";
+import {
+  decodePortraitCloud,
+  PORTRAIT_CLOUD_COUNT,
+  PORTRAIT_UV_STEP_X,
+  PORTRAIT_UV_STEP_Y,
+  PORTRAIT_WORLD_STEP,
+} from "@/data/portraitCloud";
 
 interface HeroParticleGlobeProps {
   externalHot?: boolean;
+  showcaseMode?: "portrait" | "globe";
 }
 
 interface ProjectedHotspot {
@@ -29,17 +37,20 @@ const VERTEX_SHADER = `
   attribute float aGroup;
   attribute float aParam;
   attribute vec3 aSeed;
+  attribute vec3 aPortraitPos;
+  attribute vec3 aPortraitMeta;
 
   uniform float uTime;
   uniform float uIntro;
+  uniform float uMorph;
   uniform float uOrbitAngle;
   uniform float uRotY;
   uniform float uRotX;
   uniform float uHotGlow;
-  uniform float uAmbientFade;
   uniform vec2 uScaleXY;
   uniform vec2 uTargetNdc;
   uniform float uPointScale;
+  uniform float uPortraitStepPx;
   uniform float uPixelRatio;
   uniform vec2 uCursorWorld;
   uniform vec2 uCursorVel;
@@ -47,7 +58,8 @@ const VERTEX_SHADER = `
   uniform float uIsLight;
 
   varying vec3 vColor;
-  varying float vAlpha;
+  varying vec4 vState;
+  varying vec4 vTexInfo;
 
   mat3 rotY(float a) {
     float c = cos(a);
@@ -68,7 +80,8 @@ const VERTEX_SHADER = `
   }
 
   void main() {
-    vec3 pos = aFrom;
+    float m = clamp(uMorph, 0.0, 1.0);
+    vec3 globePos = aFrom;
     float pulsarBeam = 0.0;
     float pulseBeat = 0.0;
 
@@ -91,17 +104,22 @@ const VERTEX_SHADER = `
       float baseTx = rIdx < 0.5 ? 0.24 : -0.44;
       float baseTz = rIdx < 0.5 ? 0.0 : (rIdx < 1.5 ? 0.58 : -0.58);
       float harmonicSway = 0.032 * sin(uTime * 0.52 + rIdx * 2.09439);
-      pos = rotZ(baseTz) * (rotX(baseTx + harmonicSway) * ringLocal);
+      globePos = rotZ(baseTz) * (rotX(baseTx + harmonicSway) * ringLocal);
     }
+
+    // Smooth spiral transition between Harsh's 3D portrait and Pulsar Globe
+    float arcSwirl = sin(m * 3.14159265);
+    vec3 swirlOffset = (aSeed - vec3(0.5)) * arcSwirl * 2.25;
+    vec3 pos = mix(aPortraitPos, globePos, m) + swirlOffset;
 
     // Intro inward gather over 2.2s
     vec3 burstDir = normalize(pos + vec3(0.001, 0.002, 0.001));
     float introInv = pow(1.0 - uIntro, 3.0);
     pos += burstDir * introInv * (8.5 + aSeed.y * 8.0);
 
-    // Hotspot micro-buzz when active
-    if (aGroup > 1.5) {
-      pos += normalize(pos + vec3(0.001)) * (uHotGlow * 0.045 * sin(uTime * 9.0 + aSeed.z * 40.0));
+    // Hotspot micro-buzz when active in globe mode
+    if (aGroup > 1.5 && m > 0.5) {
+      pos += normalize(pos + vec3(0.001)) * (m * uHotGlow * 0.045 * sin(uTime * 9.0 + aSeed.z * 40.0));
     }
 
     // Apply globe & drag orientation centered around local optical axis
@@ -137,50 +155,100 @@ const VERTEX_SHADER = `
     float isHotspot = step(1.5, aGroup);
     float isRing = step(0.5, aGroup) * (1.0 - isHotspot);
 
-    vec3 color = mix(baseInk, accentRed, isRandomAccent * 0.92);
-    color = mix(color, mix(accentRed, hotRed, 0.45 + uHotGlow * 0.55), isHotspot);
+    vec3 globeColor = mix(baseInk, accentRed, isRandomAccent * 0.92);
+    globeColor = mix(globeColor, mix(accentRed, hotRed, 0.45 + uHotGlow * 0.55), isHotspot);
 
     // Pulsar beam turns traveling nodes crisp red with bright peak intensity
     if (isRing > 0.5) {
-      color = mix(color, hotRed, clamp(pulsarBeam * (0.65 + 0.35 * pulseBeat), 0.0, 0.95));
+      globeColor = mix(globeColor, hotRed, clamp(pulsarBeam * (0.65 + 0.35 * pulseBeat), 0.0, 0.95));
     }
+
+    // Pure monochrome globe / scatter colors & 2D texture UV forwarding
+    vec3 color = mix(baseInk, globeColor, m);
 
     // Cursor energy warms nearby particles toward red accent
     color = mix(color, hotRed, field * 0.55);
 
     float depthFade = smoothstep(-25.0, -8.0, viewPos.z);
-    float baseSize = 2.0 + aSeed.x * 1.35;
+    float globeSize = 2.0 + aSeed.x * 1.35;
     if (isRing > 0.5) {
-      baseSize = 1.9 + aSeed.x * 0.9 + pulsarBeam * 1.65;
+      globeSize = 1.9 + aSeed.x * 0.9 + pulsarBeam * 1.65;
     }
     if (isHotspot > 0.5) {
-      baseSize = 2.75 + aSeed.x * 1.6 + uHotGlow * 1.55;
+      globeSize = 2.75 + aSeed.x * 1.6 + uHotGlow * 1.55;
     }
 
-    float perspectiveSize = baseSize * (14.4 / max(1.0, -viewPos.z)) * uPointScale;
-    gl_PointSize = clamp(perspectiveSize * uPixelRatio * (1.0 + field * 0.38), 1.35, 16.0);
+    float viewDepth = max(1.0, -viewPos.z);
+    float scatterAmt = clamp(field * 1.45 + introInv * 2.0 + m * 1.6, 0.0, 1.0);
+    // 1.24x sprite coverage ensures zero cracks at any DPI while Fragment Shader cleanly clips to [1x1] cell at rest
+    float uvRatio = mix(1.24, 0.74, clamp(field * 0.9, 0.0, 1.0));
+    float portraitCssPx = (uPortraitStepPx / viewDepth) * uvRatio;
+    float globeCssPx = globeSize * (14.4 / viewDepth) * uPointScale;
+    float pointCssPx = mix(portraitCssPx, globeCssPx, m);
+    gl_PointSize = clamp(pointCssPx * uPixelRatio, 1.5, 28.0);
 
     vColor = color;
-    float baseAlpha = isHotspot > 0.5
+    float globeAlpha = isHotspot > 0.5
       ? (0.78 + uHotGlow * 0.22)
       : isRing > 0.5
         ? (0.50 + depthFade * 0.40 + pulsarBeam * 0.35)
         : (0.40 + depthFade * 0.50);
-    vAlpha = clamp(baseAlpha + field * 0.28, 0.16, 1.0) * (1.0 - introInv * 0.4) * uAmbientFade;
+    float finalGlobeAlpha = clamp(globeAlpha + field * 0.28, 0.0, 1.0) * (1.0 - introInv * 0.4);
+    vState = vec4(finalGlobeAlpha, m, scatterAmt, field);
+    vTexInfo = vec4(aPortraitMeta.x, aPortraitMeta.y, aPortraitMeta.z, introInv);
   }
 `;
 
 const FRAGMENT_SHADER = `
   precision mediump float;
+  uniform sampler2D uPortraitTex;
+  uniform float uTexReady;
+  uniform vec2 uUvCellStep;
+  uniform float uAmbientFade;
+
   varying vec3 vColor;
-  varying float vAlpha;
+  varying vec4 vState;
+  varying vec4 vTexInfo;
 
   void main() {
+    float vAlpha = vState.x;
+    float vMorph = vState.y;
+    float vScatter = vState.z;
+    float vField = vState.w;
+    vec2 vUvCenter = vTexInfo.xy;
+    float vFallbackLum = vTexInfo.z;
+    float vIntroInv = vTexInfo.w;
+    float vUvRatio = mix(1.24, 0.74, clamp(vField * 0.9, 0.0, 1.0));
+
     vec2 c = gl_PointCoord - vec2(0.5);
-    float d = length(c) * 2.0;
-    if (d > 1.0) discard;
-    float radial = smoothstep(1.0, 0.14, d);
-    gl_FragColor = vec4(vColor, radial * vAlpha);
+    vec2 localCell = c * vUvRatio;
+    float dCell = max(abs(localCell.x), abs(localCell.y)) * 2.0;
+
+    // At rest, clip strictly to each grid cell's exact tile boundary: zero cracks & zero double-blend seams
+    float boxCutoff = mix(1.015, 1.45, vScatter);
+    if (vMorph < 0.98 && dCell > boxCutoff) discard;
+
+    float dCircle = length(c) * 2.0;
+    float useCircle = clamp(vMorph + vScatter * 0.85, 0.0, 1.0);
+    if (useCircle > 0.35 && dCircle > 1.0) discard;
+
+    vec2 sampleUv = clamp(vUvCenter + localCell * uUvCellStep, vec2(0.001), vec2(0.999));
+    vec4 rawTex = texture2D(uPortraitTex, sampleUv);
+    vec4 texColor = mix(vec4(vec3(vFallbackLum), 1.0), rawTex, uTexReady);
+
+    // Pure 2D B&W portrait at rest; scattered particles softly glow crimson on hover
+    vec3 portraitRgb = mix(texColor.rgb, vColor, clamp(vField * 0.65, 0.0, 1.0));
+    vec3 finalRgb = mix(portraitRgb, vColor, vMorph);
+
+    float circleMask = smoothstep(1.0, 0.16, dCircle);
+    float portraitMask = mix(texColor.a, texColor.a * circleMask, clamp(vScatter * 0.85, 0.0, 1.0));
+    float portraitAlpha = portraitMask * (1.0 - vIntroInv * 0.35);
+    float globeAlpha = circleMask * vAlpha;
+
+    float finalAlpha = mix(portraitAlpha, globeAlpha, vMorph) * uAmbientFade;
+    if (finalAlpha < 0.004) discard;
+
+    gl_FragColor = vec4(finalRgb, finalAlpha);
   }
 `;
 
@@ -313,12 +381,14 @@ function formatSuratTime(): string {
 
 export function HeroParticleGlobe({
   externalHot = false,
+  showcaseMode = "portrait",
 }: HeroParticleGlobeProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const theme = useTheme();
   const isLightRef = useRef(theme === "light");
   const externalHotRef = useRef(externalHot);
+  const showcaseModeRef = useRef<"portrait" | "globe">(showcaseMode);
 
   const [hotspotState, setHotspotState] = useState<ProjectedHotspot>({
     x: 840,
@@ -343,6 +413,10 @@ export function HeroParticleGlobe({
   }, [externalHot]);
 
   useEffect(() => {
+    showcaseModeRef.current = showcaseMode;
+  }, [showcaseMode]);
+
+  useEffect(() => {
     const syncTime = () => setLocalTime(formatSuratTime());
     const initTimer = window.setTimeout(syncTime, 0);
     const interval = window.setInterval(syncTime, 15000);
@@ -361,6 +435,7 @@ export function HeroParticleGlobe({
       alpha: true,
       antialias: false,
       premultipliedAlpha: false,
+      preserveDrawingBuffer: true,
       powerPreference: "high-performance",
     });
 
@@ -381,13 +456,15 @@ export function HeroParticleGlobe({
     gl.attachShader(program, vs);
     gl.attachShader(program, fs);
     gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      const failTimer = window.setTimeout(() => setWebglReady(false), 0);
+      return () => window.clearTimeout(failTimer);
+    }
     gl.useProgram(program);
 
-    const isCompactViewport = window.innerWidth < 768;
-    const cores = navigator.hardwareConcurrency || 4;
-    const particleCount = isCompactViewport ? 7200 : cores <= 4 ? 11400 : 15000;
+    const particleCount = PORTRAIT_CLOUD_COUNT;
     const buffers = buildParticleBuffers(particleCount);
+    const portraitBuffers = decodePortraitCloud(particleCount);
 
     const createdBuffers: WebGLBuffer[] = [];
     const bindAttr = (name: string, data: Float32Array, size: number) => {
@@ -406,10 +483,13 @@ export function HeroParticleGlobe({
     bindAttr("aGroup", buffers.group, 1);
     bindAttr("aParam", buffers.param, 1);
     bindAttr("aSeed", buffers.seed, 3);
+    bindAttr("aPortraitPos", portraitBuffers.pos, 3);
+    bindAttr("aPortraitMeta", portraitBuffers.tone, 3);
 
     const uniforms = {
       uTime: gl.getUniformLocation(program, "uTime"),
       uIntro: gl.getUniformLocation(program, "uIntro"),
+      uMorph: gl.getUniformLocation(program, "uMorph"),
       uOrbitAngle: gl.getUniformLocation(program, "uOrbitAngle"),
       uRotY: gl.getUniformLocation(program, "uRotY"),
       uRotX: gl.getUniformLocation(program, "uRotX"),
@@ -418,12 +498,51 @@ export function HeroParticleGlobe({
       uScaleXY: gl.getUniformLocation(program, "uScaleXY"),
       uTargetNdc: gl.getUniformLocation(program, "uTargetNdc"),
       uPointScale: gl.getUniformLocation(program, "uPointScale"),
+      uPortraitStepPx: gl.getUniformLocation(program, "uPortraitStepPx"),
       uPixelRatio: gl.getUniformLocation(program, "uPixelRatio"),
       uCursorWorld: gl.getUniformLocation(program, "uCursorWorld"),
       uCursorVel: gl.getUniformLocation(program, "uCursorVel"),
       uCursorActive: gl.getUniformLocation(program, "uCursorActive"),
       uIsLight: gl.getUniformLocation(program, "uIsLight"),
+      uPortraitTex: gl.getUniformLocation(program, "uPortraitTex"),
+      uTexReady: gl.getUniformLocation(program, "uTexReady"),
+      uUvCellStep: gl.getUniformLocation(program, "uUvCellStep"),
     };
+
+    let texReady = 0;
+    const portraitTexture = gl.createTexture();
+    if (portraitTexture) {
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, portraitTexture);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texImage2D(
+        gl.TEXTURE_2D,
+        0,
+        gl.RGBA,
+        1,
+        1,
+        0,
+        gl.RGBA,
+        gl.UNSIGNED_BYTE,
+        new Uint8Array([0, 0, 0, 0])
+      );
+    }
+    const portraitImg = new window.Image();
+    portraitImg.onload = () => {
+      if (!portraitTexture) return;
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, portraitTexture);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, portraitImg);
+      texReady = 1;
+    };
+    portraitImg.src = "/harsh-portrait.png";
 
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
@@ -444,8 +563,12 @@ export function HeroParticleGlobe({
       width = container.clientWidth || window.innerWidth || 1200;
       height = container.clientHeight || window.innerHeight || 720;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
+      const nextCanvasWidth = Math.floor(width * dpr);
+      const nextCanvasHeight = Math.floor(height * dpr);
+      if (canvas.width !== nextCanvasWidth || canvas.height !== nextCanvasHeight) {
+        canvas.width = nextCanvasWidth;
+        canvas.height = nextCanvasHeight;
+      }
       gl.viewport(0, 0, canvas.width, canvas.height);
 
       const targetEl = document.querySelector<HTMLElement>("[data-globe-target='true']");
@@ -497,6 +620,7 @@ export function HeroParticleGlobe({
 
     let hotHoverSticky = false;
     let hotGlow = 0;
+    let morphVal = showcaseModeRef.current === "globe" ? 1 : 0;
     let orbitClock = 0;
     let baseTime = 0;
     let lastStamp = performance.now();
@@ -591,18 +715,29 @@ export function HeroParticleGlobe({
       const smoothOut = rawOut * rawOut * (3 - 2 * rawOut);
       const isHeroView = smoothOut < 0.55;
 
-      const isHotNow = (externalHotRef.current || hotHoverSticky) && isHeroView;
+      // Morph seamlessly from Harsh's 3D Portrait in Hero -> 1.5x Pulsar Globe on toggle or downward scroll
+      const desiredMorph = showcaseModeRef.current === "globe" ? 1 : smoothOut;
+      if (reducedMotion) {
+        morphVal = desiredMorph;
+      } else {
+        morphVal += (desiredMorph - morphVal) * Math.min(1, dt * 6.5);
+      }
+
+      const isHotNow = (externalHotRef.current || hotHoverSticky) && isHeroView && morphVal > 0.72;
       const speedMult = reducedMotion ? 0 : isHotNow ? 0.06 : 1;
       orbitClock += dt * speedMult;
       baseTime += dt * (reducedMotion ? 0 : 1);
 
-      // Gentle scroll-linked yaw evolution across the full page
-      const rotY = Math.sin(orbitClock * 0.22) * 0.32 + scrollY * 0.00045 + dragYaw;
-      const rotX = dragPitch;
+      // Lock 2D B&W portrait flat upright (0deg); unlock full 3D orbit when morphing to Globe
+      const globeYaw = Math.sin(orbitClock * 0.22) * 0.32 + scrollY * 0.00045 + dragYaw;
+      const rotY = globeYaw * morphVal;
+      const rotX = dragPitch * morphVal;
 
       const camDist = 15.4;
       const baseF = 1 / Math.tan((44 * Math.PI) / 360);
       const isDesktop = width >= 1024;
+      const portraitScale = isDesktop ? 1.40 : 1.64;
+      const modelScale = portraitScale + (1.5 - portraitScale) * morphVal;
 
       // Blend from Hero showcase center -> ambient full-page background center smoothly as user scrolls
       const heroScaleRef = isDesktop
@@ -612,12 +747,13 @@ export function HeroParticleGlobe({
         ? Math.min(width * 0.58, height * 0.92)
         : Math.min(width * 0.92, height * 0.64);
       const refDim = heroScaleRef + (ambientScaleRef - heroScaleRef) * smoothOut;
-      const scalePx = refDim * 0.5 * baseF;
-      const pointScale = Math.max(0.72, Math.min(1.12, scalePx / 760));
+      const scalePx = refDim * 0.5 * baseF * modelScale;
+      const pointScale = Math.max(0.78, Math.min(1.3, scalePx / 880));
+      const portraitStepPx = PORTRAIT_WORLD_STEP * scalePx;
 
       const heroCx = heroRestTarget.left + heroRestTarget.width * 0.5;
       const heroCy =
-        heroRestTarget.top - scrollY + heroRestTarget.height * (isDesktop ? 0.48 : 0.44);
+        heroRestTarget.top - scrollY + heroRestTarget.height * 0.48;
       const ambientCx = width * (isDesktop ? 0.54 : 0.5);
       const ambientCy = height * 0.5;
 
@@ -647,7 +783,7 @@ export function HeroParticleGlobe({
       const viewZ = camDist - rz2;
       const screenX = targetCx + (rx1 / viewZ) * scalePx;
       const screenY = targetCy - (ry2 / viewZ) * scalePx;
-      const frontVisible = rz2 > 0.25 && isHeroView;
+      const frontVisible = rz2 > 0.25 && isHeroView && morphVal > 0.78;
 
       if (pointerInside && frontVisible) {
         const dHot = Math.hypot(pointerX - screenX, pointerY - screenY);
@@ -713,6 +849,7 @@ export function HeroParticleGlobe({
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform1f(uniforms.uTime, baseTime);
       gl.uniform1f(uniforms.uIntro, introProgress);
+      gl.uniform1f(uniforms.uMorph, morphVal);
       gl.uniform1f(uniforms.uOrbitAngle, orbitClock);
       gl.uniform1f(uniforms.uRotY, rotY);
       gl.uniform1f(uniforms.uRotX, rotX);
@@ -721,11 +858,19 @@ export function HeroParticleGlobe({
       gl.uniform2f(uniforms.uScaleXY, scaleClipX, scaleClipY);
       gl.uniform2f(uniforms.uTargetNdc, targetNdcX, targetNdcY);
       gl.uniform1f(uniforms.uPointScale, pointScale);
+      gl.uniform1f(uniforms.uPortraitStepPx, portraitStepPx);
       gl.uniform1f(uniforms.uPixelRatio, dpr);
       gl.uniform2f(uniforms.uCursorWorld, cursorWorldX, cursorWorldY);
       gl.uniform2f(uniforms.uCursorVel, cursorVelX, cursorVelY);
       gl.uniform1f(uniforms.uCursorActive, cursorAmt);
       gl.uniform1f(uniforms.uIsLight, isLightRef.current ? 1.0 : 0.0);
+      if (portraitTexture) {
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, portraitTexture);
+        gl.uniform1i(uniforms.uPortraitTex, 0);
+      }
+      gl.uniform1f(uniforms.uTexReady, texReady);
+      gl.uniform2f(uniforms.uUvCellStep, PORTRAIT_UV_STEP_X, PORTRAIT_UV_STEP_Y);
 
       gl.drawArrays(gl.POINTS, 0, particleCount);
       rafId = window.requestAnimationFrame(tick);
@@ -744,6 +889,7 @@ export function HeroParticleGlobe({
       document.body.removeAttribute("data-cursor-hot");
       document.body.removeAttribute("data-cursor-drag");
       createdBuffers.forEach((buf) => gl.deleteBuffer(buf));
+      if (portraitTexture) gl.deleteTexture(portraitTexture);
       gl.deleteProgram(program);
       gl.deleteShader(vs);
       gl.deleteShader(fs);
@@ -769,8 +915,8 @@ export function HeroParticleGlobe({
         ) : null}
       </div>
 
-      {/* Tracked Surat Hotspot Pin & Frosted Live IST Card (visible over Hero showcase) */}
-      {hotspotState.visible && heroPinActive && (
+      {/* Tracked Surat Hotspot Pin & Frosted Live IST Card (visible over Hero Globe) */}
+      {hotspotState.visible && heroPinActive && showcaseMode === "globe" && (
         <div className="pointer-events-none fixed inset-0 z-20">
           <div
             style={{
